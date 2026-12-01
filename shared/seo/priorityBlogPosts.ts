@@ -1,3 +1,4 @@
+import { HOTEL_HOSPITALITY_10_POSTS } from "./hotelHospitality10";
 import { EDITORIAL_LUXURY_50_POSTS } from "./editorialLibrary50";
 import { GLOBAL_LUXURY_50_POSTS } from "./globalEditorialLibrary50";
 
@@ -23,6 +24,7 @@ export interface PriorityBlogPost {
 }
 
 export const PRIORITY_SEO_BLOG_POSTS: PriorityBlogPost[] = [
+  ...HOTEL_HOSPITALITY_10_POSTS,
   ...GLOBAL_LUXURY_50_POSTS,
   ...EDITORIAL_LUXURY_50_POSTS,
   {
