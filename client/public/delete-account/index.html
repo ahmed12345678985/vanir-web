@@ -24,19 +24,28 @@
       margin-bottom: 24px;
     }
     .brand { display: flex; align-items: center; gap: 14px; }
-    .brand img { width: 52px; height: 52px; border-radius: 14px; border: 1.5px solid #D4AF37; }
-    .brand h1 { font-size: 22px; letter-spacing: 3px; color: #F5D67D; font-family: Georgia, serif; }
+    .brand img { width: 52px; height: 52px; border-radius: 14px; border: 1.5px solid #C9A449; }
+    .brand h1 {
+      font-size: 24px; letter-spacing: 3px; font-family: Georgia, serif;
+      background: linear-gradient(135deg, #FFF2B8 0%, #D4AF37 50%, #9C7214 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
     .brand p { font-size: 13px; color: #94A3B8; }
     .badge {
-      background: rgba(212, 175, 55, 0.14); border: 1px solid rgba(212, 175, 55, 0.45);
-      color: #F5D67D; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
+      background: linear-gradient(135deg, rgba(212, 175, 55, 0.16), rgba(156, 114, 20, 0.10));
+      border: 1px solid rgba(201, 164, 73, 0.5);
+      color: #E2C675; padding: 6px 14px; border-radius: 999px; font-size: 12px; font-weight: 700;
     }
     .card {
-      background: rgba(13, 22, 44, 0.82); border: 1px solid rgba(212, 175, 55, 0.28);
+      background: rgba(13, 22, 44, 0.84); border: 1px solid rgba(201, 164, 73, 0.28);
       border-radius: 20px; padding: 28px; margin-bottom: 20px;
     }
-    h2 { font-size: 20px; color: #F5D67D; margin-bottom: 12px; }
-    h3 { font-size: 16px; color: #FFFFFF; margin: 16px 0 8px; }
+    h2 {
+      font-size: 20px; margin-bottom: 12px; display: inline-block;
+      background: linear-gradient(135deg, #FFF2B8 0%, #D4AF37 52%, #A67C1E 100%);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    h3 { font-size: 16px; color: #F8FAFC; margin: 16px 0 8px; }
     p, li { font-size: 14.5px; color: #CBD5E1; }
     ul, ol { padding-left: 20px; margin: 8px 0 12px; }
     li { margin-bottom: 6px; }
@@ -44,27 +53,29 @@
     .ar ul, .ar ol { padding-left: 0; padding-right: 20px; }
     .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; margin-top: 12px; }
     .box {
-      background: rgba(255, 255, 255, 0.04); border: 1px solid rgba(212, 175, 55, 0.22);
+      background: rgba(255, 255, 255, 0.035); border: 1px solid rgba(201, 164, 73, 0.24);
       border-radius: 14px; padding: 16px;
     }
-    .box strong { color: #F5D67D; display: block; margin-bottom: 6px; }
-    label { display: block; font-size: 13px; font-weight: 700; color: #F5D67D; margin: 14px 0 6px; }
+    .box strong { color: #E2C675; display: block; margin-bottom: 6px; }
+    label { display: block; font-size: 13px; font-weight: 700; color: #E2C675; margin: 14px 0 6px; }
     input, select, textarea {
       width: 100%; padding: 12px 14px; border-radius: 12px;
-      border: 1px solid rgba(212, 175, 55, 0.35); background: rgba(6, 11, 24, 0.85);
+      border: 1px solid rgba(201, 164, 73, 0.35); background: rgba(6, 11, 24, 0.88);
       color: #FFFFFF; font-size: 14px;
     }
     .btn {
       margin-top: 18px; width: 100%; padding: 14px 20px; border: none; border-radius: 14px;
-      background: linear-gradient(90deg, #F5D67D, #D4AF37, #B8860B);
+      background: linear-gradient(135deg, #F3DC8B 0%, #D4AF37 50%, #9E7518 100%);
       color: #060B18; font-size: 15px; font-weight: 800; cursor: pointer;
+      box-shadow: 0 8px 24px rgba(158, 117, 24, 0.32);
     }
     .notice {
       display: none; margin-top: 16px; padding: 14px 16px; border-radius: 12px;
       background: rgba(34, 197, 94, 0.14); border: 1px solid rgba(34, 197, 94, 0.5);
       color: #86EFAC; font-size: 14px; font-weight: 600;
     }
-    a { color: #F5D67D; }
+    a { color: #DFC06A; text-decoration: none; border-bottom: 1px solid rgba(223, 192, 106, 0.35); }
+    a:hover { color: #FFF2B8; border-bottom-color: #FFF2B8; }
     .footer { text-align: center; font-size: 12.5px; color: #64748B; margin-top: 28px; }
   </style>
 </head>
