@@ -1,36 +1,21 @@
 /*
- * Design: Misty Dark Theme
- * Footer: Multi-column footer with glass morphism and subtle fog effects
+ * Design: Sovereign Obsidian & Gold Aviation Footer
+ * Features a full-width centered jet showcase seamlessly blended into #02050B,
+ * curated minimalist links, dynamic contact/social settings, and mobile app badges.
  */
-import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Instagram, ArrowRight } from "lucide-react";
+import { Mail, Phone, MapPin, Facebook, Twitter, Linkedin, Instagram } from "lucide-react";
 import { toast } from "sonner";
 import { ASSETS } from "@/config/assets";
 import AppStoreBadges from "@/components/AppStoreBadges";
 import { trpc } from "@/lib/trpc";
 
-const quickLinks = [
-  { label: "Home", href: "/" },
-  { label: "About Vanir Group", href: "/about" },
-  { label: "Founder & Executive Team", href: "/team" },
-  { label: "Case Studies & Mission Logs", href: "/case-studies" },
-  { label: "Verified Client Reviews (4.9★)", href: "/reviews" },
-  { label: "Exclusive Offers", href: "/offers" },
-  { label: "Visual Gallery", href: "/gallery" },
-  { label: "Luxury Chronicle & Blog", href: "/blog" },
-  { label: "Direct Booking", href: "/booking" },
-];
-
-const serviceLinks = [
-  { label: "Private Jet Charter (Privatjet)", href: "/private-jet" },
-  { label: "Sovereign Journey Architect", href: "/booking" },
-  { label: "Luxury Egypt Tours & Nile Cruises", href: "/destinations/egypt" },
-  { label: "5-Star Hotels & Island Buyouts", href: "/hotels" },
-  { label: "Curated Luxury Packages", href: "/packages" },
-  { label: "VIP Airport Fast Track", href: "/fast-track" },
-  { label: "MICE & Corporate Retreats", href: "/mice" },
-  { label: "3D AI Travel Intelligence", href: "/ai" },
-  { label: "3D AI Image Studio", href: "/ai-image-generator" },
-  { label: "AI Pricing & Plans", href: "/pricing" },
+const footerLinks = [
+  { label: "New Booking", href: "/travel-booking" },
+  { label: "Destinations", href: "/destinations" },
+  { label: "Private Jet", href: "/private-jet" },
+  { label: "Packages", href: "/packages" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 export default function Footer() {
@@ -46,7 +31,7 @@ export default function Footer() {
 
   const phone = generalSettings?.contact_phone || generalSettings?.sitePhone || "+20 112 398 8882";
   const email = generalSettings?.contact_email || generalSettings?.siteEmail || "info@vanirgroup.com";
-  const address = generalSettings?.contact_address || generalSettings?.siteAddress || "203 SALAHSALEEM, SET, CAIRO, EGYPT";
+  const address = generalSettings?.contact_address || generalSettings?.siteAddress || "203 Salah Salem Street, Cairo, Egypt";
   const siteName = generalSettings?.site_name || generalSettings?.siteName || "VANIR GROUP";
   const facebookUrl = socialSettings?.facebook || generalSettings?.social_facebook || "https://www.facebook.com/share/1DvRyfaQRC/";
   const instagramUrl = socialSettings?.instagram || generalSettings?.social_instagram || "https://www.instagram.com/vanir.group?igsh=cnpjczFsZzdrMDhi";
@@ -55,196 +40,192 @@ export default function Footer() {
   const copyright = generalSettings?.footer_copyright || "© 2026 VANIR GROUP. All rights reserved.";
 
   return (
-    <footer id="contact" className="bg-[var(--theme-surface)] border-t border-white/5 relative overflow-hidden">
-      {/* Subtle fog background */}
-      <div className="absolute inset-0 pointer-events-none">
-        <div
-          className="absolute top-0 left-1/4 w-96 h-96 rounded-full opacity-[0.03]"
-          style={{ background: "radial-gradient(circle, rgba(100,140,180,1) 0%, transparent 70%)" }}
-        />
-        <div
-          className="absolute bottom-0 right-1/4 w-80 h-80 rounded-full opacity-[0.02]"
-          style={{ background: "radial-gradient(circle, rgba(212,168,83,1) 0%, transparent 70%)" }}
-        />
-      </div>
+    <footer id="contact" className="relative bg-[#02050B] text-white overflow-hidden">
+      {/* Top Gold Hairline Accent */}
+      <div className="h-[1px] w-full bg-gradient-to-r from-transparent via-[#C8A04F]/60 to-transparent" />
 
-      {/* Main footer */}
-      <div className="container relative py-10 sm:py-12 md:py-16">
-        <div className="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8 md:gap-12">
-          {/* Brand - spans full width on mobile */}
-          <div className="col-span-2 md:col-span-1">
-            <a href="/" className="inline-block mb-4">
-              <img
-                src={ASSETS.LOGO_WATERMARK}
-                alt={`${siteName} Luxury Travel Concierge & Private Aviation`}
-                className="h-10 sm:h-12 md:h-14 w-auto object-contain"
-              />
-            </a>
-            <p className="text-white/40 text-xs sm:text-sm leading-relaxed mb-4 sm:mb-6 font-[var(--font-body)]">
-              {siteName} (Vanir Travel Group) — Founded by CEO Ahmed Roshdi. World-class luxury travel concierge service, private jet charter (Privatjet mieten), and bespoke luxury Egypt tours.
-            </p>
-            <div className="flex gap-3 mb-6">
-              {facebookUrl ? (
-                <a
-                  href={facebookUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 border border-white/10 rounded-lg flex items-center justify-center text-white/40 hover:bg-white/10 hover:text-white hover:border-white/20 transition-all duration-300"
-                  aria-label="Facebook"
-                >
-                  <Facebook size={14} />
-                </a>
-              ) : null}
-              {instagramUrl ? (
-                <a
-                  href={instagramUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 border border-white/10 rounded-lg flex items-center justify-center text-white/40 hover:bg-white/10 hover:text-white hover:border-white/20 transition-all duration-300"
-                  aria-label="Instagram"
-                >
-                  <Instagram size={14} />
-                </a>
-              ) : null}
-              {twitterUrl ? (
-                <a
-                  href={twitterUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 border border-white/10 rounded-lg flex items-center justify-center text-white/40 hover:bg-white/10 hover:text-white hover:border-white/20 transition-all duration-300"
-                  aria-label="Twitter"
-                >
-                  <Twitter size={14} />
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => toast("Feature coming soon")}
-                  className="w-9 h-9 border border-white/10 rounded-lg flex items-center justify-center text-white/40 hover:bg-white/10 hover:text-white hover:border-white/20 transition-all duration-300"
-                  aria-label="Twitter"
-                >
-                  <Twitter size={14} />
-                </button>
-              )}
-              {linkedinUrl ? (
-                <a
-                  href={linkedinUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-9 h-9 border border-white/10 rounded-lg flex items-center justify-center text-white/40 hover:bg-white/10 hover:text-white hover:border-white/20 transition-all duration-300"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin size={14} />
-                </a>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => toast("Feature coming soon")}
-                  className="w-9 h-9 border border-white/10 rounded-lg flex items-center justify-center text-white/40 hover:bg-white/10 hover:text-white hover:border-white/20 transition-all duration-300"
-                  aria-label="LinkedIn"
-                >
-                  <Linkedin size={14} />
-                </button>
-              )}
-            </div>
-            <div>
-              <p className="text-white/50 text-[11px] uppercase tracking-widest font-semibold mb-2.5">
-                Download Our App
-              </p>
-              <AppStoreBadges size="sm" layout="column" className="sm:flex-row lg:flex-col" />
-            </div>
-          </div>
+      {/* Cinematic Jet Showcase Banner */}
+      <div className="relative w-full pt-10 sm:pt-14 pb-4">
+        <div className="container relative z-10 flex flex-col items-center text-center">
+          <a href="/" className="inline-flex items-center gap-3 mb-2 group">
+            <img
+              src={ASSETS.LOGO_WATERMARK}
+              alt={`${siteName} Luxury Travel Concierge & Private Aviation`}
+              className="h-10 sm:h-12 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
+            />
+          </a>
+          <p className="text-[10px] sm:text-xs uppercase tracking-[0.28em] text-[#E5C378]/85 font-medium">
+            Ultra-Luxury Travel Concierge &amp; Private Aviation
+          </p>
+        </div>
 
-          {/* Quick Links */}
-          <div>
-            <h4 className="font-[var(--font-display)] text-white font-semibold mb-3 sm:mb-4 md:mb-6 text-xs sm:text-sm uppercase tracking-wider">
-              Quick Links
-            </h4>
-            <ul className="space-y-3">
-              {quickLinks.map((link) => (
-                <li key={link.label}>
-                  <a
-                    href={link.href}
-                    className="group flex items-center gap-2 text-white/40 text-sm hover:text-[var(--theme-primary)] transition-colors font-[var(--font-body)]"
-                  >
-                    <ArrowRight size={12} className="text-transparent group-hover:text-[var(--theme-primary)] transition-all" />
-                    {link.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Services */}
-          <div>
-            <h4 className="font-[var(--font-display)] text-white font-semibold mb-3 sm:mb-4 md:mb-6 text-xs sm:text-sm uppercase tracking-wider">
-              Our Services
-            </h4>
-            <ul className="space-y-3">
-              {serviceLinks.map((service) => (
-                <li key={service.label}>
-                  <a
-                    href={service.href}
-                    className="group flex items-center gap-2 text-white/40 text-sm hover:text-[var(--theme-primary)] transition-colors font-[var(--font-body)]"
-                  >
-                    <ArrowRight size={12} className="text-transparent group-hover:text-[var(--theme-primary)] transition-all" />
-                    {service.label}
-                  </a>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Contact */}
-          <div>
-            <h4 className="font-[var(--font-display)] text-white font-semibold mb-3 sm:mb-4 md:mb-6 text-xs sm:text-sm uppercase tracking-wider">
-              Contact Info
-            </h4>
-            <ul className="space-y-4">
-              <li className="flex items-start gap-3">
-                <MapPin size={16} className="text-[var(--theme-primary)] mt-0.5 shrink-0" />
-                <span className="text-white/40 text-sm font-[var(--font-body)]">{address}</span>
-              </li>
-              <li className="flex items-center gap-3">
-                <Mail size={16} className="text-[var(--theme-primary)] shrink-0" />
-                <a href={`mailto:${email}`} className="text-white/40 text-sm hover:text-[var(--theme-primary)] transition-colors font-[var(--font-body)]">
-                  {email}
-                </a>
-              </li>
-              <li className="flex items-center gap-3">
-                <Phone size={16} className="text-[var(--theme-primary)] shrink-0" />
-                <a href={`tel:${phone.replace(/\s+/g, '')}`} className="text-white/40 text-sm hover:text-[var(--theme-primary)] transition-colors font-[var(--font-body)]">
-                  {phone}
-                </a>
-              </li>
-            </ul>
+        {/* Seamless Jet Image Centerpiece */}
+        <div className="relative max-w-5xl mx-auto px-4 mt-2 sm:mt-4">
+          <div className="relative w-full aspect-[16/5.4] sm:aspect-[16/5] overflow-hidden flex items-center justify-center">
+            <img
+              src="/images/footer-jet-showcase.jpg?v=2"
+              alt="Vanir Private Aviation"
+              loading="lazy"
+              className="w-full h-full object-contain object-center select-none pointer-events-none"
+              style={{
+                WebkitMaskImage:
+                  "radial-gradient(ellipse 84% 82% at 50% 50%, #000 58%, transparent 100%)",
+                maskImage:
+                  "radial-gradient(ellipse 84% 82% at 50% 50%, #000 58%, transparent 100%)",
+              }}
+            />
           </div>
         </div>
       </div>
 
-      {/* Bottom bar */}
-      <div className="border-t border-white/5 relative">
-        <div className="container py-4 sm:py-6 flex flex-col md:flex-row items-center justify-between gap-3 sm:gap-4">
-          <p className="text-white/20 text-[10px] sm:text-xs font-[var(--font-body)]">
-            {copyright}
-          </p>
-          <div className="flex gap-3 sm:gap-6 flex-wrap justify-center">
+      {/* Curated Minimal Navigation Links */}
+      <div className="container relative z-10 pb-8 sm:pb-10">
+        <nav
+          aria-label="Footer navigation"
+          className="flex flex-wrap items-center justify-center gap-x-6 sm:gap-x-10 gap-y-3 py-5 border-y border-white/10"
+        >
+          {footerLinks.map((link) => (
             <a
-              href="/privacy-policy"
-              className="text-white/40 hover:text-[var(--theme-primary)] text-xs transition-colors font-[var(--font-body)]"
+              key={link.label}
+              href={link.href}
+              className="text-xs sm:text-[13px] font-medium uppercase tracking-[0.14em] text-white/75 hover:text-[#E5C378] transition-colors duration-300"
             >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+
+        {/* Contact · Social · App Row */}
+        <div className="mt-8 grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 items-center text-center md:text-left">
+          {/* Contact Details */}
+          <div className="flex flex-col items-center md:items-start gap-2 text-xs sm:text-sm text-white/70">
+            <a
+              href={`tel:${phone.replace(/\s+/g, "")}`}
+              className="inline-flex items-center gap-2 hover:text-[#E5C378] transition-colors"
+            >
+              <Phone size={14} className="text-[#C8A04F] shrink-0" />
+              <span>{phone}</span>
+            </a>
+            <a
+              href={`mailto:${email}`}
+              className="inline-flex items-center gap-2 hover:text-[#E5C378] transition-colors"
+            >
+              <Mail size={14} className="text-[#C8A04F] shrink-0" />
+              <span>{email}</span>
+            </a>
+            <div className="inline-flex items-center gap-2 text-white/55 text-xs">
+              <MapPin size={13} className="text-[#C8A04F]/80 shrink-0" />
+              <span>{address}</span>
+            </div>
+          </div>
+
+          {/* Social Links */}
+          <div className="flex items-center justify-center gap-3">
+            {facebookUrl ? (
+              <a
+                href={facebookUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full border border-white/12 bg-white/[0.03] flex items-center justify-center text-white/75 hover:text-[#E5C378] hover:border-[#C8A04F]/50 hover:bg-[#C8A04F]/10 transition-all duration-300"
+                aria-label="Facebook"
+              >
+                <Facebook size={15} />
+              </a>
+            ) : null}
+            {instagramUrl ? (
+              <a
+                href={instagramUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full border border-white/12 bg-white/[0.03] flex items-center justify-center text-white/75 hover:text-[#E5C378] hover:border-[#C8A04F]/50 hover:bg-[#C8A04F]/10 transition-all duration-300"
+                aria-label="Instagram"
+              >
+                <Instagram size={15} />
+              </a>
+            ) : null}
+            {twitterUrl ? (
+              <a
+                href={twitterUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full border border-white/12 bg-white/[0.03] flex items-center justify-center text-white/75 hover:text-[#E5C378] hover:border-[#C8A04F]/50 hover:bg-[#C8A04F]/10 transition-all duration-300"
+                aria-label="Twitter"
+              >
+                <Twitter size={15} />
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => toast("Feature coming soon")}
+                className="w-10 h-10 rounded-full border border-white/12 bg-white/[0.03] flex items-center justify-center text-white/75 hover:text-[#E5C378] hover:border-[#C8A04F]/50 hover:bg-[#C8A04F]/10 transition-all duration-300"
+                aria-label="Twitter"
+              >
+                <Twitter size={15} />
+              </button>
+            )}
+            {linkedinUrl ? (
+              <a
+                href={linkedinUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-10 h-10 rounded-full border border-white/12 bg-white/[0.03] flex items-center justify-center text-white/75 hover:text-[#E5C378] hover:border-[#C8A04F]/50 hover:bg-[#C8A04F]/10 transition-all duration-300"
+                aria-label="LinkedIn"
+              >
+                <Linkedin size={15} />
+              </a>
+            ) : (
+              <button
+                type="button"
+                onClick={() => toast("Feature coming soon")}
+                className="w-10 h-10 rounded-full border border-white/12 bg-white/[0.03] flex items-center justify-center text-white/75 hover:text-[#E5C378] hover:border-[#C8A04F]/50 hover:bg-[#C8A04F]/10 transition-all duration-300"
+                aria-label="LinkedIn"
+              >
+                <Linkedin size={15} />
+              </button>
+            )}
+          </div>
+
+          {/* App Store Badges */}
+          <div className="flex flex-col items-center text-center">
+            <p className="text-white/55 text-[10px] uppercase tracking-[0.22em] font-semibold mb-2.5 text-center">
+              Vanir Mobile App
+            </p>
+            <AppStoreBadges size="sm" layout="row" className="justify-center" />
+          </div>
+        </div>
+      </div>
+
+      {/* Subtle Global Travel Specialties & Multilingual SEO Strip */}
+      <div className="border-t border-white/10 relative z-10">
+        <div className="container py-5 text-center space-y-2">
+          <p className="text-[11px] leading-relaxed text-white/45 max-w-5xl mx-auto">
+            <span className="text-[#D4AF37]/80 font-semibold">Worldwide Luxury Travel &amp; Concierge:</span>{" "}
+            Exclusive booking for private jets, yacht charter, first class flights, airline airfare, luxury hotels,
+            boutique resorts, premium lodging, and bespoke accommodation worldwide. International business travel,
+            airport VIP assistance, passport &amp; luggage handling, car rental, custom trip planner itinerary,
+            city guide, honeymoon &amp; beach getaway, ski retreats, safari adventure, cruise voyages, holiday,
+            vacation &amp; weekend escape travel deals, and tourism for every destination.
+          </p>
+          <p className="text-[11px] leading-relaxed text-white/40 max-w-4xl mx-auto">
+            <span className="text-[#D4AF37]/75 font-semibold">Viajes de Lujo:</span>{" "}
+            Reservas exclusivas de vuelos, hoteles, alojamiento de lujo, asistencia en aeropuerto, turismo,
+            vacaciones, destinos internacionales y escapada de fin de semana.
+          </p>
+        </div>
+      </div>
+
+      {/* Bottom Legal & Copyright Bar */}
+      <div className="border-t border-white/10 relative z-10">
+        <div className="container py-4 sm:py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-[11px] sm:text-xs text-white/50">
+          <p>{copyright}</p>
+          <div className="flex items-center gap-5 flex-wrap justify-center">
+            <a href="/privacy-policy" className="hover:text-[#E5C378] transition-colors">
               Privacy Policy
             </a>
-            <a
-              href="/terms-of-service"
-              className="text-white/40 hover:text-[var(--theme-primary)] text-xs transition-colors font-[var(--font-body)]"
-            >
+            <a href="/terms-of-service" className="hover:text-[#E5C378] transition-colors">
               Terms of Service
             </a>
-            <a
-              href="/privacy-policy"
-              className="text-white/40 hover:text-[var(--theme-primary)] text-xs transition-colors font-[var(--font-body)]"
-            >
+            <a href="/privacy-policy" className="hover:text-[#E5C378] transition-colors">
               Cookie Policy
             </a>
           </div>
