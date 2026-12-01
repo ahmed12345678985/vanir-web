@@ -49,27 +49,52 @@ body {
   -webkit-text-fill-color: transparent;
 }
 
-/* Champagne metallic gold accents */
+/* Brushed Metallic Gold Design System (Site-Wide Luxury Upgrade) */
 .text-champagne {
-  color: #E5C378;
+  color: #DFC06A;
 }
 
 .bg-champagne {
-  background-color: #E5C378;
+  background: linear-gradient(135deg, #F3DC8B 0%, #D4AF37 50%, #9E7518 100%);
 }
 
 .border-champagne {
-  border-color: rgba(229, 195, 120, 0.4);
+  border-color: rgba(201, 164, 73, 0.42);
 }
 
 .champagne-gradient {
-  background: linear-gradient(135deg, #F3D794 0%, #E5C378 50%, #A67C2E 100%);
+  background: linear-gradient(135deg, #F3DC8B 0%, #D4AF37 50%, #9E7518 100%);
 }
 
-.champagne-text-gradient {
-  background: linear-gradient(135deg, #FFF0D0 0%, #E5C378 50%, #C79D4C 100%);
+.champagne-text-gradient,
+.gold-metallic-text {
+  background: linear-gradient(135deg, #FFF2B8 0%, #D4AF37 50%, #9C7214 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+/* Automatically apply brushed metallic gold gradient to gold/amber/yellow display headings (safe for SVGs) */
+:is(h1, h2, h3) :is(.text-gold, .text-amber-400, .text-amber-300, .text-yellow-400, .text-yellow-300, .text-\[\#D4AF37\], .text-\[\#F5D67D\]):not(svg):not(:has(svg)),
+:is(h1, h2, h3):is(.text-gold, .text-amber-400, .text-amber-300, .text-yellow-400, .text-yellow-300, .text-\[\#D4AF37\], .text-\[\#F5D67D\]):not(:has(svg)) {
+  background: linear-gradient(135deg, #FFF2B8 0%, #D4AF37 52%, #9C7214 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+/* Refine flat yellow utility colors into warm champagne-bronze metallic gold */
+.text-yellow-400,
+.text-yellow-300,
+.text-amber-400,
+.text-amber-300 {
+  color: #DFC06A;
+}
+
+.bg-gold,
+.bg-amber-500,
+.bg-yellow-500 {
+  background-image: linear-gradient(135deg, #F3DC8B 0%, #D4AF37 50%, #9E7518 100%);
 }
 
 @theme inline {
@@ -109,11 +134,11 @@ body {
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
-  /* Brand colors - gold accent kept for VANIR branding */
-  --color-gold: oklch(0.78 0.12 85);
-  --color-gold-light: oklch(0.88 0.08 85);
-  --color-gold-dark: oklch(0.65 0.14 85);
-  --color-gold-muted: oklch(0.78 0.12 85 / 20%);
+  /* Brand colors - warm brushed metallic gold accent for VANIR branding */
+  --color-gold: #D4AF37;
+  --color-gold-light: #FFF2B8;
+  --color-gold-dark: #9C7214;
+  --color-gold-muted: rgba(201, 164, 73, 0.20);
   /* Misty theme accent colors */
   --color-misty: oklch(0.55 0.06 230);
   --color-misty-light: oklch(0.70 0.04 230);
@@ -525,4 +550,15 @@ body {
 }
 .scrollbar-hide::-webkit-scrollbar {
   display: none;
+}
+
+/* Global dark luxury date picker visibility & clickability */
+input[type="date"] {
+  color-scheme: dark;
+  cursor: pointer;
+}
+input[type="date"]::-webkit-calendar-picker-indicator {
+  cursor: pointer;
+  opacity: 0.9;
+  filter: sepia(1) saturate(3) hue-rotate(5deg) brightness(1.05);
 }
