@@ -93,6 +93,12 @@ export const onRequest: PagesFunction<Env> = async (context) => {
     return Response.redirect(url.toString(), 301);
   }
 
+  // Dedicated subdomain app.vanirgroup.com -> serve the VANIR Mobile App Showcase & Download page
+  if (url.hostname === "app.vanirgroup.com" && (url.pathname === "/" || url.pathname === "")) {
+    const appUrl = new URL("/app/index.html", url.origin);
+    return (context.env as any).ASSETS.fetch(new Request(appUrl.toString(), context.request));
+  }
+
   const response = await context.next();
 
   // Dynamic per-article Open Graph & Twitter Card injection for /blog/:slug
