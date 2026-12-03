@@ -1,273 +1,662 @@
 <!doctype html>
-<html lang="ar" dir="rtl">
+<html lang="en" dir="ltr">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VANIR App — حمّل تطبيق فانير للرحلات الفاخرة والطيران والفنادق</title>
-  <meta name="description" content="تطبيق VANIR: طيران مباشر، فنادق 5 نجوم وفيلات دبي بصور Google الحقيقية، طائرات خاصة، يخوت، وفحص مجاني لشروط التأشيرات بـ 4 لغات." />
+  <title>VANIR App — Global Luxury Travel, Flights, 5★ Hotels &amp; Private Jets</title>
+  <meta name="description" content="Download the official VANIR mobile app on Google Play for live global flights, 5-star Google Hotels, private Dubai villas, Bombardier private jets, superyachts, free visa check, and 24/7 VIP concierge." />
   <meta name="keywords" content="booking, charter, luxury hotels, itinerary, ski, passport, luggage, exclusive, worldwide, viajes, international, business travel, aeropuerto, boutique, reservas, airfare, resorts, turismo, honeymoon, airport, adventure, cruise, vacaciones, safari, destination, city guide, tourism, trip planner, holiday, getaway, premium, vacation, alojamiento, airline, car rental, concierge, lodging, hoteles, vuelos, beach, destinos, accommodation, travel deals, first class, travel, flights, escapada, weekend escape, lujo, private jets" />
-  <meta property="og:title" content="VANIR App — Flights, 5★ Hotels, Private Villas & VIP Concierge" />
-  <meta property="og:description" content="Download VANIR on Google Play for live global flights, 5-star Google Hotels, private Dubai villas, yachts, and free global visa requirements check." />
+  <meta property="og:title" content="VANIR App — Sovereign Luxury Travel, Flights &amp; 5★ Hotels" />
+  <meta property="og:description" content="Live global flights, 5-star hotels, private Dubai villas, private jets, superyachts &amp; 24/7 VIP concierge in one ad-free app." />
   <meta property="og:image" content="https://vanirgroup.com/images/vanir-app-icon.png" />
+  <meta property="og:url" content="https://vanirgroup.com/app" />
   <meta property="og:type" content="website" />
   <meta name="twitter:card" content="summary_large_image" />
+  <link rel="canonical" href="https://vanirgroup.com/app" />
   <link rel="icon" type="image/png" href="/images/vanir-app-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600;700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5851861263010366" crossorigin="anonymous"></script>
   <script>
 !function(t,e,n,s,a,c,i,o,p){t.AppsFlyerSdkObject=a,t.AF=t.AF||function(){(t.AF.q=t.AF.q||[]).push([Date.now()].concat(Array.prototype.slice.call(arguments)))},t.AF.id=t.AF.id||i,t.AF.plugins={},o=e.createElement(n),p=e.getElementsByTagName(n)[0],o.async=1,o.src="https://websdk.appsflyersdk.com?"+(c.length>0?"st="+c.split(",").sort().join(",")+"&":"")+(i.length>0?"af_id="+i:""),p.parentNode.insertBefore(o,p)}(window,document,"script",0,"AF","banners",{banners: {key: "c7d8af3c-b2e3-45fa-9c4d-62b8e9aac1a1"}});
 AF('banners', 'showBanner')
   </script>
   <style>
+    :root {
+      --bg-deep: #03060E;
+      --bg-navy: #0B1733;
+      --card-bg: rgba(10, 18, 38, 0.72);
+      --border-gold: rgba(212, 175, 55, 0.28);
+      --border-gold-strong: rgba(235, 202, 108, 0.55);
+      --text-main: #F8FAFC;
+      --text-muted: rgba(226, 232, 240, 0.72);
+      --gold-grad: linear-gradient(135deg, #FFF4C4 0%, #E2BE5B 42%, #C99724 76%, #9C7214 100%);
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
     body {
-      font-family: "SF Arabic", "Geeza Pro", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
-      background: radial-gradient(circle at 50% 0%, #13254F 0%, #070E20 48%, #03060E 100%);
-      color: #F8FAFC;
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background:
+        radial-gradient(ellipse 80% 55% at 50% -10%, rgba(28, 56, 118, 0.55) 0%, transparent 65%),
+        radial-gradient(circle at 82% 24%, rgba(212, 175, 55, 0.14) 0%, transparent 40%),
+        linear-gradient(180deg, #060D1E 0%, #03060E 48%, #02040A 100%);
+      color: var(--text-main);
       min-height: 100vh;
       overflow-x: hidden;
       line-height: 1.65;
+      -webkit-font-smoothing: antialiased;
     }
     .gold-text {
-      background: linear-gradient(135deg, #FFF2B8 0%, #D4AF37 52%, #9C7214 100%);
+      background: var(--gold-grad);
       -webkit-background-clip: text;
       background-clip: text;
       -webkit-text-fill-color: transparent;
     }
-    .container { max-width: 1120px; margin: 0 auto; padding: 24px 20px 72px; }
-    nav {
-      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
-      padding: 14px 22px; border-radius: 20px;
-      background: rgba(9, 16, 34, 0.78); border: 1px solid rgba(201, 164, 73, 0.35);
-      backdrop-filter: blur(18px); margin-bottom: 42px;
+    .container {
+      max-width: 1180px;
+      margin: 0 auto;
+      padding: 0 24px;
     }
-    .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; }
-    .brand img { width: 46px; height: 46px; border-radius: 12px; border: 1.5px solid #C9A449; }
-    .brand span { font-family: Georgia, serif; font-size: 22px; font-weight: 900; letter-spacing: 4px; }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
-    .lang-btn {
-      background: rgba(201, 164, 73, 0.12); border: 1px solid rgba(201, 164, 73, 0.45);
-      color: #E2C675; padding: 8px 16px; border-radius: 999px; font-size: 13px; font-weight: 700; cursor: pointer;
-    }
-    .home-link { color: #CBD5E1; font-size: 13px; text-decoration: none; padding: 8px 12px; }
-    .home-link:hover { color: #FFF2B8; }
 
+    /* Sticky Glass Header */
+    header {
+      position: sticky;
+      top: 16px;
+      z-index: 50;
+      padding: 16px 24px 0;
+    }
+    .nav-shell {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      padding: 12px 20px;
+      border-radius: 999px;
+      background: rgba(7, 13, 28, 0.78);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(20px);
+      -webkit-backdrop-filter: blur(20px);
+      box-shadow: 0 14px 40px rgba(0, 0, 0, 0.45);
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .brand img {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      border: 1.5px solid rgba(255, 244, 196, 0.55);
+      box-shadow: 0 4px 16px rgba(212, 175, 55, 0.25);
+    }
+    .brand-name {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 20px;
+      font-weight: 800;
+      letter-spacing: 4.5px;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    .nav-links a {
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: 13.5px;
+      font-weight: 600;
+      transition: color 0.2s ease;
+    }
+    .nav-links a:hover { color: #FFF4C4; }
+    .btn-gold {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 26px;
+      border-radius: 999px;
+      background: var(--gold-grad);
+      color: #070D1C;
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.3px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 248, 220, 0.65);
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.28), inset 0 1px 1px rgba(255, 255, 255, 0.55);
+      transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .btn-gold:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 16px 36px rgba(212, 175, 55, 0.42);
+    }
+    .btn-ghost {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.04);
+      color: #F8FAFC;
+      font-weight: 600;
+      font-size: 14px;
+      text-decoration: none;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      transition: border-color 0.2s ease, background 0.2s ease;
+    }
+    .btn-ghost:hover {
+      border-color: var(--border-gold-strong);
+      background: rgba(212, 175, 55, 0.08);
+    }
+
+    /* Hero Section */
     .hero {
-      display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 40px; align-items: center;
-      margin-bottom: 64px;
+      padding: 72px 0 84px;
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      gap: 56px;
+      align-items: center;
     }
-    @media (max-width: 860px) { .hero { grid-template-columns: 1fr; text-align: center; } }
-    .pill {
-      display: inline-flex; align-items: center; gap: 8px;
-      background: rgba(201, 164, 73, 0.14); border: 1px solid rgba(201, 164, 73, 0.45);
-      color: #E2C675; padding: 7px 16px; border-radius: 999px; font-size: 12.5px; font-weight: 700;
-      margin-bottom: 20px;
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 16px;
+      border-radius: 999px;
+      background: rgba(212, 175, 55, 0.1);
+      border: 1px solid var(--border-gold);
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 24px;
     }
-    h1 { font-size: clamp(32px, 5vw, 54px); font-weight: 900; line-height: 1.24; margin-bottom: 18px; }
-    .lead { font-size: 17px; color: #CBD5E1; margin-bottom: 28px; max-width: 580px; }
-    @media (max-width: 860px) { .lead { margin: 0 auto 28px; } }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: #E2BE5B;
+      box-shadow: 0 0 12px #E2BE5B;
+    }
+    h1 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(36px, 4.6vw, 58px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: 0.6px;
+      margin-bottom: 22px;
+    }
+    .hero-sub {
+      font-size: 16.5px;
+      color: var(--text-muted);
+      max-width: 540px;
+      margin-bottom: 32px;
+    }
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+    .qr-inline {
+      display: inline-flex;
+      align-items: center;
+      gap: 16px;
+      padding: 12px 18px 12px 12px;
+      border-radius: 20px;
+      background: var(--card-bg);
+      border: 1px solid var(--border-gold);
+      backdrop-filter: blur(14px);
+    }
+    .qr-inline img {
+      width: 72px;
+      height: 72px;
+      border-radius: 12px;
+      background: #FFFFFF;
+      padding: 5px;
+    }
+    .qr-inline strong {
+      display: block;
+      font-size: 13.5px;
+      color: #FFF4C4;
+      margin-bottom: 3px;
+    }
+    .qr-inline span {
+      display: block;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
 
-    .cta-row { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-    @media (max-width: 860px) { .cta-row { justify-content: center; } }
-    .play-btn {
-      display: inline-flex; align-items: center; gap: 14px; text-decoration: none;
-      background: linear-gradient(135deg, #F3DC8B 0%, #D4AF37 50%, #9E7518 100%);
-      color: #050914; padding: 15px 28px; border-radius: 18px; font-weight: 900; font-size: 16px;
-      box-shadow: 0 16px 40px rgba(158, 117, 24, 0.38); transition: transform 0.2s ease;
+    /* Trust Stats Strip */
+    .stats-row {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 14px;
+      padding-top: 28px;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
     }
-    .play-btn:hover { transform: translateY(-2px); }
-    .play-btn small { display: block; font-size: 11px; font-weight: 700; opacity: 0.8; }
+    .stat strong {
+      display: block;
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: 22px;
+      font-weight: 800;
+    }
+    .stat span {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
 
-    .qr-card {
-      display: inline-flex; align-items: center; gap: 12px;
-      background: rgba(13, 22, 44, 0.85); border: 1px solid rgba(201, 164, 73, 0.35);
-      padding: 10px 16px; border-radius: 16px;
+    /* Hero Dual Device Visual */
+    .hero-visual {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      min-height: 560px;
     }
-    .qr-card img { width: 64px; height: 64px; border-radius: 10px; background: #fff; padding: 4px; }
-    .qr-card div { font-size: 12px; color: #CBD5E1; text-align: start; }
-    .qr-card strong { display: block; color: #E2C675; font-size: 13px; }
+    .aura {
+      position: absolute;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(212, 175, 55, 0.24) 0%, rgba(28, 56, 118, 0.18) 48%, transparent 72%);
+      filter: blur(40px);
+      pointer-events: none;
+    }
+    .hero-card-back {
+      position: absolute;
+      right: 12px;
+      top: 42px;
+      width: 245px;
+      border-radius: 28px;
+      overflow: hidden;
+      border: 1.5px solid rgba(212, 175, 55, 0.4);
+      transform: rotate(7deg);
+      box-shadow: 0 30px 70px rgba(0, 0, 0, 0.72);
+      opacity: 0.92;
+    }
+    .hero-card-front {
+      position: relative;
+      z-index: 3;
+      width: 290px;
+      border-radius: 32px;
+      overflow: hidden;
+      border: 2px solid rgba(255, 244, 196, 0.55);
+      transform: translateX(-34px) rotate(-2deg);
+      box-shadow: 0 40px 90px rgba(0, 0, 0, 0.85), 0 0 45px rgba(212, 175, 55, 0.16);
+      transition: transform 0.35s ease;
+    }
+    .hero-card-front:hover {
+      transform: translateX(-34px) rotate(0deg) scale(1.02);
+    }
+    .hero-card-front img, .hero-card-back img {
+      width: 100%;
+      display: block;
+    }
 
-    .stats {
-      display: flex; flex-wrap: wrap; gap: 24px; margin-top: 30px;
-      padding-top: 22px; border-top: 1px solid rgba(201, 164, 73, 0.2);
+    /* Section Headings */
+    .section {
+      padding: 76px 0;
     }
-    @media (max-width: 860px) { .stats { justify-content: center; } }
-    .stat strong { display: block; font-size: 22px; font-weight: 900; }
-    .stat span { font-size: 12.5px; color: #94A3B8; }
+    .section-head {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 48px;
+    }
+    .section-tag {
+      font-size: 11.5px;
+      font-weight: 800;
+      letter-spacing: 2.6px;
+      text-transform: uppercase;
+      margin-bottom: 12px;
+      display: inline-block;
+    }
+    .section-head h2 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(28px, 3.4vw, 42px);
+      font-weight: 800;
+      line-height: 1.18;
+      margin-bottom: 14px;
+    }
+    .section-head p {
+      color: var(--text-muted);
+      font-size: 15.5px;
+    }
 
-    .phone-stage { display: flex; justify-content: center; position: relative; }
-    .phone-glow {
-      position: absolute; width: 320px; height: 320px; border-radius: 50%;
-      background: radial-gradient(circle, rgba(212, 175, 55, 0.28), transparent 70%);
-      top: 50%; left: 50%; transform: translate(-50%, -50%); pointer-events: none;
+    /* Bento Features Grid */
+    .bento {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
     }
-    .phone-frame {
-      position: relative; width: 295px; padding: 10px; border-radius: 42px;
-      background: linear-gradient(145deg, #F3DC8B 0%, #8A6517 40%, #1E293B 75%, #D4AF37 100%);
-      box-shadow: 0 30px 80px rgba(0, 0, 0, 0.78);
+    .feature-card {
+      padding: 28px 26px;
+      border-radius: 24px;
+      background: var(--card-bg);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      backdrop-filter: blur(14px);
+      transition: transform 0.25s ease, border-color 0.25s ease;
     }
-    .phone-frame img { width: 100%; display: block; border-radius: 33px; }
+    .feature-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--border-gold-strong);
+    }
+    .feature-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      background: rgba(212, 175, 55, 0.12);
+      border: 1px solid var(--border-gold);
+      margin-bottom: 18px;
+    }
+    .feature-card h3 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 9px;
+      color: #FFFFFF;
+    }
+    .feature-card p {
+      font-size: 14px;
+      color: var(--text-muted);
+      line-height: 1.65;
+    }
 
-    .section-title { text-align: center; font-size: 30px; font-weight: 900; margin-bottom: 10px; }
-    .section-sub { text-align: center; color: #94A3B8; font-size: 15px; margin-bottom: 34px; }
+    /* Screens Gallery */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 18px;
+    }
+    .screen-card {
+      border-radius: 22px;
+      overflow: hidden;
+      border: 1px solid var(--border-gold);
+      background: #070E20;
+      box-shadow: 0 22px 50px rgba(0, 0, 0, 0.55);
+      transition: transform 0.3s ease, border-color 0.3s ease;
+    }
+    .screen-card:hover {
+      transform: translateY(-8px) scale(1.02);
+      border-color: var(--border-gold-strong);
+    }
+    .screen-card img {
+      width: 100%;
+      display: block;
+    }
 
-    .features {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px;
-      margin-bottom: 64px;
+    /* Final CTA Panel */
+    .cta-panel {
+      margin: 32px 0 64px;
+      padding: 52px 44px;
+      border-radius: 32px;
+      background:
+        radial-gradient(circle at 18% 20%, rgba(212, 175, 55, 0.2) 0%, transparent 48%),
+        linear-gradient(135deg, rgba(14, 27, 58, 0.92) 0%, rgba(6, 12, 26, 0.96) 100%);
+      border: 1.5px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 36px;
+      flex-wrap: wrap;
+      box-shadow: 0 32px 80px rgba(0, 0, 0, 0.6);
     }
-    .feat {
-      background: rgba(13, 22, 44, 0.82); border: 1px solid rgba(201, 164, 73, 0.26);
-      border-radius: 20px; padding: 24px; transition: border-color 0.2s ease;
+    .cta-copy { max-width: 600px; }
+    .cta-copy h2 {
+      font-family: 'Cinzel', Georgia, serif;
+      font-size: clamp(26px, 3vw, 38px);
+      font-weight: 800;
+      margin-bottom: 12px;
     }
-    .feat:hover { border-color: rgba(212, 175, 55, 0.65); }
-    .feat-ico { font-size: 28px; margin-bottom: 12px; }
-    .feat h3 { font-size: 17px; font-weight: 800; color: #E2C675; margin-bottom: 8px; }
-    .feat p { font-size: 13.5px; color: #CBD5E1; }
+    .cta-copy p {
+      color: var(--text-muted);
+      font-size: 15.5px;
+      margin-bottom: 24px;
+    }
+    .cta-qr-box {
+      text-align: center;
+      padding: 18px;
+      border-radius: 24px;
+      background: rgba(4, 8, 18, 0.72);
+      border: 1px solid var(--border-gold);
+    }
+    .cta-qr-box img {
+      width: 148px;
+      height: 148px;
+      border-radius: 14px;
+      background: #FFFFFF;
+      padding: 8px;
+      margin-bottom: 10px;
+    }
+    .cta-qr-box span {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: #FFF4C4;
+    }
 
-    .gallery {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(190px, 1fr)); gap: 16px;
-      margin-bottom: 56px;
-    }
-    .shot {
-      background: rgba(13, 22, 44, 0.7); border: 1px solid rgba(201, 164, 73, 0.28);
-      border-radius: 22px; padding: 8px; overflow: hidden;
-    }
-    .shot img { width: 100%; border-radius: 16px; display: block; }
-
-    .bottom-cta {
-      text-align: center; padding: 42px 24px; border-radius: 26px;
-      background: linear-gradient(135deg, rgba(19, 37, 79, 0.85), rgba(7, 14, 32, 0.95));
-      border: 1px solid rgba(201, 164, 73, 0.4);
-    }
-    .bottom-cta img { width: 78px; height: 78px; border-radius: 20px; border: 2px solid #D4AF37; margin-bottom: 16px; }
-    .bottom-cta h2 { font-size: 28px; font-weight: 900; margin-bottom: 10px; }
-    .bottom-cta p { color: #CBD5E1; margin-bottom: 24px; font-size: 15px; }
-
+    /* Footer */
     footer {
-      text-align: center; margin-top: 44px; font-size: 12.5px; color: #64748B;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+      padding: 32px 0 48px;
+      color: rgba(226, 232, 240, 0.56);
+      font-size: 13px;
     }
-    footer a { color: #DFC06A; text-decoration: none; margin: 0 8px; }
+    .footer-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+    .footer-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+    .footer-links a {
+      color: rgba(226, 232, 240, 0.68);
+      text-decoration: none;
+    }
+    .footer-links a:hover { color: #FFF4C4; }
+
+    /* Responsive */
+    @media (max-width: 980px) {
+      .nav-links { display: none; }
+      .hero { grid-template-columns: 1fr; text-align: center; padding-top: 44px; }
+      .hero-sub { margin-left: auto; margin-right: auto; }
+      .hero-actions { justify-content: center; }
+      .hero-visual { min-height: 460px; }
+      .hero-card-front { width: 240px; transform: translateX(-18px) rotate(-2deg); }
+      .hero-card-back { width: 200px; right: 24px; }
+      .bento { grid-template-columns: 1fr 1fr; }
+      .gallery-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (max-width: 640px) {
+      .stats-row { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .bento { grid-template-columns: 1fr; }
+      .cta-panel { padding: 32px 24px; justify-content: center; text-align: center; }
+    }
   </style>
 </head>
 <body>
-  <div class="container">
-    <nav>
-      <a class="brand" href="https://vanirgroup.com">
-        <img src="/images/vanir-app-icon.png" alt="VANIR" />
-        <span class="gold-text">VANIR</span>
+  <header>
+    <div class="nav-shell">
+      <a class="brand" href="https://vanirgroup.com/">
+        <img src="/images/vanir-app-icon.png" alt="VANIR App Icon" />
+        <span class="brand-name gold-text">VANIR</span>
       </a>
-      <div class="nav-actions">
-        <a class="home-link" href="https://vanirgroup.com" data-ar="الموقع الرئيسي" data-en="Main Website">الموقع الرئيسي</a>
-        <a class="home-link" href="https://vanirgroup.com/delete-account" data-ar="الخصوصية" data-en="Privacy">الخصوصية</a>
-        <button class="lang-btn" id="langToggle" type="button">English</button>
-      </div>
-    </nav>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#features">Features</a>
+        <a href="#screens">App Preview</a>
+        <a href="#download">Download</a>
+        <a href="https://vanirgroup.com/">Official Portal</a>
+      </nav>
+      <a class="btn-gold" href="https://play.google.com/store/apps/details?id=com.vanir.mobile" target="_blank" rel="noopener">
+        Get on Google Play
+      </a>
+    </div>
+  </header>
 
+  <main class="container">
+    <!-- Hero -->
     <section class="hero">
       <div>
-        <div class="pill" data-ar="✨ الإصدار الجديد 1.8 • متوفر بـ 4 لغات" data-en="✨ New Release 1.8 • Available in 4 Languages">
-          ✨ الإصدار الجديد 1.8 • متوفر بـ 4 لغات
+        <div class="eyebrow">
+          <span class="dot"></span>
+          <span class="gold-text">OFFICIAL MOBILE APP • v1.8.2</span>
         </div>
         <h1>
-          <span data-ar="رفاهية السفر العالمي" data-en="Global Luxury Travel">رفاهية السفر العالمي</span><br />
-          <span class="gold-text" data-ar="في جيبك بضغطة زر" data-en="In Your Pocket">في جيبك بضغطة زر</span>
+          Sovereign Luxury Travel.
+          <span class="gold-text">In Your Pocket.</span>
         </h1>
-        <p class="lead" data-ar="احجز رحلات الطيران المباشر، فنادق 5 نجوم وفيلات دبي بصور Google الحقيقية، الطائرات الخاصة واليخوت، وافحص شروط أي تأشيرة في العالم مجاناً عبر تطبيق VANIR." data-en="Book live global flights, 5-star Google Hotels & private Dubai villas, private jets, superyachts, and check global visa requirements for free with the VANIR app.">
-          احجز رحلات الطيران المباشر، فنادق 5 نجوم وفيلات دبي بصور Google الحقيقية، الطائرات الخاصة واليخوت، وافحص شروط أي تأشيرة في العالم مجاناً عبر تطبيق VANIR.
+        <p class="hero-sub">
+          Book live First Class &amp; commercial flights, 5-star Google Hotels, private Dubai villas, Bombardier jets, and superyachts — backed by 24/7 VIP concierge in one 100% ad-free mobile experience.
         </p>
 
-        <div class="cta-row">
-          <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.vanir.mobile" target="_blank" rel="noopener noreferrer">
-            <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M3 20.5v-17c0-.83.67-1.5 1.5-1.5.31 0 .61.1.86.28l14.18 8.5c.71.43.71 1.45 0 1.88l-14.18 8.5c-.25.18-.55.28-.86.28-.83 0-1.5-.67-1.5-1.5z"/></svg>
-            <div>
-              <small data-ar="حمّل مجاناً من" data-en="GET IT ON">حمّل مجاناً من</small>
-              <span>Google Play</span>
-            </div>
+        <div class="hero-actions">
+          <a class="btn-gold" href="https://play.google.com/store/apps/details?id=com.vanir.mobile" target="_blank" rel="noopener">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M3.609 1.814L13.792 12 3.61 22.186a.996.996 0 0 1-.61-.92V2.734a1 1 0 0 1 .609-.92zm10.89 10.893l2.302 2.302-10.937 6.333 8.635-8.635zm3.199-3.198l2.807 1.626a1 1 0 0 1 0 1.73l-2.808 1.626L15.206 12l2.492-2.491zM5.864 2.658L16.8 8.99l-2.302 2.302-8.634-8.634z"/></svg>
+            Download on Google Play
           </a>
+          <a class="btn-ghost" href="#screens">Explore App Screens</a>
+        </div>
 
-          <div class="qr-card">
-            <img src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https%3A%2F%2Fplay.google.com%2Fstore%2Fapps%2Fdetails%3Fid%3Dcom.vanir.mobile" alt="Scan to download VANIR" />
-            <div>
-              <strong data-ar="امسح الكود بموبايلك" data-en="Scan with Phone">امسح الكود بموبايلك</strong>
-              <span data-ar="للتحميل المباشر الفوري" data-en="Instant Google Play download">للتحميل المباشر الفوري</span>
-            </div>
+        <div class="qr-inline">
+          <img src="https://api.qrserver.com/v1/create-qr-code/?size=200x200&amp;data=https://play.google.com/store/apps/details?id=com.vanir.mobile" alt="Scan QR to download VANIR on Google Play" />
+          <div>
+            <strong>Instant Phone Install</strong>
+            <span>Scan with your camera to open<br/>VANIR on Google Play</span>
           </div>
         </div>
 
-        <div class="stats">
-          <div class="stat"><strong class="gold-text">4 Languages</strong><span data-ar="عربي • EN • روسي • ألماني" data-en="AR • EN • RU • DE">عربي • EN • روسي • ألماني</span></div>
-          <div class="stat"><strong class="gold-text">180+</strong><span data-ar="دولة لشرائح eSIM والتأشيرات" data-en="Countries for eSIM & Visas">دولة لشرائح eSIM والتأشيرات</span></div>
-          <div class="stat"><strong class="gold-text">24/7</strong><span data-ar="كونسيرج VIP مباشر" data-en="Live VIP Concierge">كونسيرج VIP مباشر</span></div>
+        <div class="stats-row" style="margin-top: 32px;">
+          <div class="stat">
+            <strong class="gold-text">100+</strong>
+            <span>Global Destinations</span>
+          </div>
+          <div class="stat">
+            <strong class="gold-text">4 Langs</strong>
+            <span>EN • AR • RU • DE</span>
+          </div>
+          <div class="stat">
+            <strong class="gold-text">24/7</strong>
+            <span>VIP Human Concierge</span>
+          </div>
+          <div class="stat">
+            <strong class="gold-text">0 Ads</strong>
+            <span>Pure Luxury UI</span>
+          </div>
         </div>
       </div>
 
-      <div class="phone-stage">
-        <div class="phone-glow"></div>
-        <div class="phone-frame">
-          <img src="/images/app-showcase/1_hero_portal.png" alt="VANIR Mobile App" />
+      <div class="hero-visual">
+        <div class="aura"></div>
+        <div class="hero-card-back">
+          <img src="/images/app-showcase/3_royal_superyachts.png" alt="VANIR 5-Star Luxury Hotels & Dubai Villas" />
+        </div>
+        <div class="hero-card-front">
+          <img src="/images/app-showcase/1_hero_portal.png" alt="VANIR Royal Concierge Home Portal" />
         </div>
       </div>
     </section>
 
-    <h2 class="section-title gold-text" data-ar="كل خدمات السفر الفاخر في تطبيق واحد" data-en="Every Luxury Travel Service in One App">كل خدمات السفر الفاخر في تطبيق واحد</h2>
-    <p class="section-sub" data-ar="مرخص رسمياً من وزارة السياحة المصرية رقم 2184 فئة أ" data-en="Officially Licensed by the Egyptian Ministry of Tourism #2184 Category A">مرخص رسمياً من وزارة السياحة المصرية رقم 2184 فئة أ</p>
+    <!-- Features Bento -->
+    <section class="section" id="features">
+      <div class="section-head">
+        <span class="section-tag gold-text">SIGNATURE CAPABILITIES</span>
+        <h2>Everything VIP Travel Demands</h2>
+        <p>Engineered for discerning travelers, executives, and royal clientele who expect live availability, transparent luxury pricing, and instant concierge precision.</p>
+      </div>
 
-    <section class="features">
-      <div class="feat">
-        <div class="feat-ico">✈️</div>
-        <h3 data-ar="طيران مباشر وطائرات خاصة" data-en="Live Flights & Private Jets">طيران مباشر وطائرات خاصة</h3>
-        <p data-ar="أسعار حقيقية فورية لأكبر شركات الطيران العالمية بالإضافة لاستئجار الطائرات الخاصة." data-en="Real-time fares across global airlines plus private heavy jet charters.">أسعار حقيقية فورية لأكبر شركات الطيران العالمية بالإضافة لاستئجار الطائرات الخاصة.</p>
-      </div>
-      <div class="feat">
-        <div class="feat-ico">🏰</div>
-        <h3 data-ar="فنادق 5 نجوم وفيلات دبي" data-en="5★ Hotels & Private Villas">فنادق 5 نجوم وفيلات دبي</h3>
-        <p data-ar="صور Google الحقيقية عالية الدقة وأسعار لحظية في دبي والقاهرة ولندن وباريس والمالديف." data-en="Verified Google HD photography and live nightly rates in Dubai, Cairo, London, and Paris.">صور Google الحقيقية عالية الدقة وأسعار لحظية في دبي والقاهرة ولندن وباريس والمالديف.</p>
-      </div>
-      <div class="feat">
-        <div class="feat-ico">🛂</div>
-        <h3 data-ar="فحص التأشيرات مجاناً" data-en="Free Global Visa Checker">فحص التأشيرات مجاناً</h3>
-        <p data-ar="اعرف شروط فيزا أي دولة لجوازك في ثوانٍ مع تأمين الشنغن المعتمد وخطابات NOC." data-en="Check visa rules for your passport in seconds plus Schengen insurance & embassy NOC letters.">اعرف شروط فيزا أي دولة لجوازك في ثوانٍ مع تأمين الشنغن المعتمد وخطابات NOC.</p>
-      </div>
-      <div class="feat">
-        <div class="feat-ico">🔐</div>
-        <h3 data-ar="أمان البصمة البيومترية" data-en="Biometric Security">أمان البصمة البيومترية</h3>
-        <p data-ar="دخول فوري ببصمة الإصبع أو الوجه، وتسجيل دخول سريع بحساب Google أو Facebook." data-en="Instant Fingerprint & Face Unlock with seamless Google and Facebook sign-in.">دخول فوري ببصمة الإصبع أو الوجه، وتسجيل دخول سريع بحساب Google أو Facebook.</p>
+      <div class="bento">
+        <div class="feature-card">
+          <div class="feature-icon">✈️</div>
+          <h3>Live Global Flights</h3>
+          <p>Compare real-time First Class Suites, Business cabins, and direct routes across the world's premier airlines with VIP airport fast-track.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🏨</div>
+          <h3>5★ Hotels &amp; Private Villas</h3>
+          <p>Browse verified Google Hotels photography, guest ratings, and hand-picked Dubai luxury villas, resorts, and European palaces.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🛩️</div>
+          <h3>Private Jets &amp; Superyachts</h3>
+          <p>On-demand Bombardier Global 7500 &amp; Gulfstream charters, Dubai &amp; Red Sea yachts, and chauffeur-driven executive fleets.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🌍</div>
+          <h3>Free Global Visa Checker</h3>
+          <p>Verify passport and entry visa rules for destinations worldwide in seconds before you book your itinerary.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">👑</div>
+          <h3>VANIR Royal Club</h3>
+          <p>Earn Vanir Coins, unlock suite privileges, and access 14 signature concierge services from private chefs to in-suite spa.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon">🔐</div>
+          <h3>Biometric VIP &amp; 4 Languages</h3>
+          <p>Instant Fingerprint &amp; Face Unlock protection with native English, Arabic (RTL), Russian, and German interfaces.</p>
+        </div>
       </div>
     </section>
 
-    <section class="gallery">
-      <div class="shot"><img src="/images/app-showcase/2_private_aviation.png" alt="VANIR Private Aviation" /></div>
-      <div class="shot"><img src="/images/app-showcase/3_royal_superyachts.png" alt="VANIR Superyachts" /></div>
-      <div class="shot"><img src="/images/app-showcase/4_executive_fleet.png" alt="VANIR Chauffeur Fleet" /></div>
-      <div class="shot"><img src="/images/app-showcase/5_concierge_messages.png" alt="VANIR Concierge" /></div>
+    <!-- App Preview Gallery -->
+    <section class="section" id="screens">
+      <div class="section-head">
+        <span class="section-tag gold-text">INSIDE VANIR v1.8.2</span>
+        <h2>Crafted for Effortless Command</h2>
+        <p>Real screenshots from the latest VANIR mobile release — edge-to-edge clarity, zero ads, and instant booking flows.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <div class="screen-card"><img src="/images/app-showcase/1_hero_portal.png" alt="VANIR Home Portal" loading="lazy" /></div>
+        <div class="screen-card"><img src="/images/app-showcase/2_private_aviation.png" alt="VANIR Live Global Flights" loading="lazy" /></div>
+        <div class="screen-card"><img src="/images/app-showcase/3_royal_superyachts.png" alt="VANIR 5-Star Hotels & Villas" loading="lazy" /></div>
+        <div class="screen-card"><img src="/images/app-showcase/4_executive_fleet.png" alt="VANIR Private Jet Charter" loading="lazy" /></div>
+        <div class="screen-card"><img src="/images/app-showcase/5_concierge_messages.png" alt="VANIR Bespoke VIP Concierge" loading="lazy" /></div>
+      </div>
     </section>
 
-    <section class="bottom-cta">
-      <img src="/images/vanir-app-icon.png" alt="VANIR App Icon" />
-      <h2 class="gold-text" data-ar="ابدأ رحلتك الملكية القادمة الآن" data-en="Begin Your Next Luxury Journey">ابدأ رحلتك الملكية القادمة الآن</h2>
-      <p data-ar="حمّل تطبيق VANIR مجاناً على أندرويد واستمتع بتجربة كونسيرج عالمية." data-en="Download VANIR free on Android and experience five-star concierge travel.">حمّل تطبيق VANIR مجاناً على أندرويد واستمتع بتجربة كونسيرج عالمية.</p>
-      <a class="play-btn" href="https://play.google.com/store/apps/details?id=com.vanir.mobile" target="_blank" rel="noopener noreferrer">
-        <span data-ar="تحميل VANIR من Google Play" data-en="Download VANIR on Google Play">تحميل VANIR من Google Play</span>
-      </a>
+    <!-- Final Download CTA -->
+    <section class="cta-panel" id="download">
+      <div class="cta-copy">
+        <span class="section-tag gold-text">START YOUR JOURNEY</span>
+        <h2>Download VANIR on Google Play</h2>
+        <p>Join global VIP travelers enjoying live flights, 5-star hotels, private Dubai villas, and 24/7 royal concierge — completely free and ad-free.</p>
+        <a class="btn-gold" href="https://play.google.com/store/apps/details?id=com.vanir.mobile" target="_blank" rel="noopener">
+          Install VANIR Now
+        </a>
+      </div>
+      <div class="cta-qr-box">
+        <img src="https://api.qrserver.com/v1/create-qr-code/?size=240x240&amp;data=https://play.google.com/store/apps/details?id=com.vanir.mobile" alt="VANIR Google Play QR Code" />
+        <span>Scan to Download (Android)</span>
+      </div>
     </section>
+  </main>
 
-    <footer>
-      © 2026 Vanir Group Luxury Travel •
-      <a href="https://vanirgroup.com">vanirgroup.com</a> •
-      <a href="https://vanirgroup.com/privacy-policy">Privacy Policy</a> •
-      <a href="https://vanirgroup.com/delete-account">Delete Account</a>
-    </footer>
-  </div>
-
-  <script>
-    let lang = "ar";
-    document.getElementById("langToggle").addEventListener("click", function () {
-      lang = lang === "ar" ? "en" : "ar";
-      document.documentElement.lang = lang;
-      document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
-      this.textContent = lang === "ar" ? "English" : "العربية";
-      document.querySelectorAll("[data-ar]").forEach(function (el) {
-        el.textContent = el.getAttribute("data-" + lang);
-      });
-    });
-  </script>
+  <footer>
+    <div class="container footer-inner">
+      <div>© 2026 VANIR GROUP • Licensed Luxury Travel &amp; Concierge</div>
+      <div class="footer-links">
+        <a href="https://vanirgroup.com/">Home</a>
+        <a href="https://vanirgroup.com/privacy-policy">Privacy Policy</a>
+        <a href="https://vanirgroup.com/delete-account">Account Deletion</a>
+        <a href="mailto:info@vanirgroup.com">info@vanirgroup.com</a>
+      </div>
+    </div>
+  </footer>
 </body>
 </html>
