@@ -47,6 +47,18 @@ export function PublicAIConcierge() {
     setIsLoading(true);
 
     try {
+      // Gemini requires contents to start with a "user" turn (exclude initial static greeting)
+      const apiTurns = nextMessages
+        .slice(-10)
+        .filter((m, i) => !(i === 0 && m.role === "assistant"));
+      const firstUserIdx = apiTurns.findIndex((m) => m.role === "user");
+      const validContents = (firstUserIdx >= 0 ? apiTurns.slice(firstUserIdx) : apiTurns).map(
+        (m) => ({
+          role: m.role === "assistant" ? "model" : "user",
+          parts: [{ text: m.content }],
+        }),
+      );
+
       const res = await fetch("/api/gemini", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -57,11 +69,8 @@ export function PublicAIConcierge() {
             meta ? ` Specialist: ${meta.persona}.` : ""
           }`,
           temperature: meta?.turbo ? 0.6 : 0.75,
-          maxOutputTokens: 900,
-          contents: nextMessages.slice(-10).map((m) => ({
-            role: m.role === "assistant" ? "model" : "user",
-            parts: [{ text: m.content }],
-          })),
+          maxOutputTokens: 1200,
+          contents: validContents,
         }),
       });
       const data: any = await res.json();
