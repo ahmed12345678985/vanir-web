@@ -1,8 +1,7 @@
 import { useState, useRef, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
-import { WinterFrostAccent } from "./WinterFrostAccent";
+import { AntigravityComposer } from "./AntigravityComposer";
 import { Compass, X, Send, Loader2, User, Shield, ChevronDown } from "lucide-react";
 import { Streamdown } from "streamdown";
 import { useLocation } from "wouter";
@@ -107,7 +106,7 @@ export function PublicAIConcierge() {
 
       {/* Concierge Chat Modal Window */}
       {isOpen && (
-        <div className="fixed bottom-24 right-4 sm:right-6 w-[92vw] sm:w-[390px] h-[520px] max-h-[80vh] z-50 rounded-2xl border border-zinc-800 bg-[#0d1117] shadow-2xl flex flex-col overflow-hidden text-zinc-100">
+        <div className="fixed bottom-24 right-4 sm:right-6 w-[94vw] sm:w-[440px] h-[560px] max-h-[82vh] z-50 rounded-2xl border border-zinc-800 bg-[#0d1117] shadow-2xl flex flex-col overflow-visible text-zinc-100">
           {/* Modal Header */}
           <div className="px-4 py-3 border-b border-zinc-800 bg-[#0d1117] flex items-center justify-between">
             <div className="flex items-center gap-2.5">
@@ -201,31 +200,16 @@ export function PublicAIConcierge() {
             </div>
           </div>
 
-          {/* Input Bar */}
-          <div className="relative p-3 bg-[#0d1117] border-t border-zinc-800 flex gap-2">
-            <WinterFrostAccent skyHeight={56} maxDrift={5} compact />
-            <Input
+          {/* Antigravity Winter Frosted Composer Bar */}
+          <div className="p-3 bg-[#090C12] border-t border-zinc-800/80 rounded-b-2xl">
+            <AntigravityComposer
               value={input}
-              onChange={(e) => setInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && !e.shiftKey) {
-                  e.preventDefault();
-                  handleSend();
-                }
-              }}
-              placeholder="Ask about trips, private aviation, VIP packages..."
-              className="bg-zinc-900 border-zinc-750 text-xs h-9 text-zinc-100 placeholder:text-zinc-500 focus:border-[#D4A853]"
-              disabled={chatMutation.isPending}
+              onChange={setInput}
+              onSend={(text) => handleSend(text)}
+              isLoading={chatMutation.isPending}
+              placeholder="Ask anything, @ to mention, / for actions"
+              compact
             />
-
-            <Button
-              onClick={() => handleSend()}
-              disabled={chatMutation.isPending || !input.trim()}
-              size="sm"
-              className="h-9 px-3 bg-[#D4A853] hover:bg-[#c49843] text-black font-bold shrink-0"
-            >
-              <Send className="w-3.5 h-3.5" />
-            </Button>
           </div>
         </div>
       )}
