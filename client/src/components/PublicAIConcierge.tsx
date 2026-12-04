@@ -2,15 +2,8 @@ import { useState, useRef, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
-import {
-  Sparkles,
-  X,
-  Send,
-  Loader2,
-  User,
-  Crown,
-  ChevronDown,
-} from "lucide-react";
+import { WinterFrostAccent } from "./WinterFrostAccent";
+import { Compass, X, Send, Loader2, User, Shield, ChevronDown } from "lucide-react";
 import { Streamdown } from "streamdown";
 import { useLocation } from "wouter";
 
@@ -94,20 +87,20 @@ export function PublicAIConcierge() {
       <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
         {!isOpen && (
           <div className="mb-2 hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0d1117] text-zinc-200 text-xs border border-zinc-800 shadow-xl">
-            <Crown className="w-3.5 h-3.5 text-[#D4A853]" />
+            <img src="/icons/travel-3d/ai-concierge-icon.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
             <span>AI Concierge</span>
           </div>
         )}
 
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="group w-13 h-13 sm:w-14 sm:h-14 rounded-full bg-[#0d1117] border border-[#D4A853]/40 hover:border-[#D4A853] flex items-center justify-center text-[#D4A853] shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200"
+          className="group w-14 h-14 rounded-full bg-[#0d1117] border border-[#D4A853]/50 hover:border-[#D4A853] flex items-center justify-center text-[#D4A853] shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 overflow-hidden p-1.5"
           aria-label="Open AI Concierge"
         >
           {isOpen ? (
             <X className="w-5 h-5 text-zinc-300" />
           ) : (
-            <Sparkles className="w-5 h-5 text-[#D4A853]" />
+            <img src="/icons/travel-3d/ai-concierge-icon.webp" alt="AI Concierge" className="w-10 h-10 object-contain" />
           )}
         </button>
       </div>
@@ -118,8 +111,8 @@ export function PublicAIConcierge() {
           {/* Modal Header */}
           <div className="px-4 py-3 border-b border-zinc-800 bg-[#0d1117] flex items-center justify-between">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-[#D4A853]/30 flex items-center justify-center text-[#D4A853]">
-                <Crown className="w-4 h-4" />
+              <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-[#D4A853]/30 flex items-center justify-center p-1">
+                <img src="/icons/travel-3d/ai-concierge-icon.webp" alt="" className="w-6 h-6 object-contain" />
               </div>
               <div>
                 <h3 className="text-sm font-bold text-zinc-100 font-serif leading-tight">
@@ -160,7 +153,7 @@ export function PublicAIConcierge() {
                   {msg.role === "user" ? (
                     <User className="w-3.5 h-3.5" />
                   ) : (
-                    <Crown className="w-3.5 h-3.5" />
+                    <img src="/icons/travel-3d/ai-concierge-icon.webp" alt="" className="w-4 h-4 object-contain" />
                   )}
                 </div>
 
@@ -209,7 +202,8 @@ export function PublicAIConcierge() {
           </div>
 
           {/* Input Bar */}
-          <div className="p-3 bg-[#0d1117] border-t border-zinc-800 flex gap-2">
+          <div className="relative p-3 bg-[#0d1117] border-t border-zinc-800 flex gap-2">
+            <WinterFrostAccent skyHeight={56} maxDrift={5} compact />
             <Input
               value={input}
               onChange={(e) => setInput(e.target.value)}
