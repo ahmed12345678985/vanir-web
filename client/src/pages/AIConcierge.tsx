@@ -2,7 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { Link } from "wouter";
 import { Streamdown } from "streamdown";
-import { PageMeta } from "@/components/PageMeta";
+import PageMeta from "@/components/PageMeta";
 import {
   AntigravityComposer,
   type AntigravityComposerMeta,
