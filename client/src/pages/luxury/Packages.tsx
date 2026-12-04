@@ -4,7 +4,7 @@
  */
 import { useMemo } from "react";
 import { motion } from "framer-motion";
-import { ArrowRight, Crown, Clock, Users, Check, Star, MapPin } from "lucide-react";
+import { ArrowRight, Shield, Clock, Users, Check, Star, MapPin } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMeta from "@/components/PageMeta";
@@ -171,14 +171,14 @@ export default function Packages() {
       <section className="relative min-h-[75vh] flex items-center justify-center overflow-hidden bg-black">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/FS-Landaa-Giraavaru-Water-Villa-Maldives.jpeg')" }}
+          style={{ backgroundImage: "url('/images/blog-global-50/60-amalfi-coast-positano-private-yacht.jpg')" }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black" />
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
             <div className="flex items-center justify-center gap-2 mb-4">
               <div className="h-px w-16 bg-[#D4AF37]" />
-              <Crown size={18} className="text-[#D4AF37]" />
+              <Shield size={18} className="text-[#D4AF37]" />
               <div className="h-px w-16 bg-[#D4AF37]" />
             </div>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight mb-6 font-[var(--font-display)]">
@@ -258,6 +258,81 @@ export default function Packages() {
                 </div>
               </motion.div>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Seasonal Private Egypt Pricing Matrix & Transparent Inclusions */}
+      <section className="py-20 bg-[#060A14] border-t border-[#D4AF37]/20">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <p className="text-[#D4AF37] text-xs uppercase tracking-[0.25em] font-semibold mb-3">
+              Transparent Seasonal Tariff • 2026–2027
+            </p>
+            <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white mb-4 font-[var(--font-display)]">
+              Private Egypt <span className="text-[#D4AF37]">Seasonal Pricing &amp; Inclusions</span>
+            </h2>
+            <p className="text-white/65 text-sm leading-relaxed">
+              Clear benchmark pricing for fully private, tailor-made Egypt itineraries for 2 or 4 guests. Every confirmed booking receives a binding written day-by-day itinerary, direct hotel &amp; AOC aviation confirmation codes, and protected credit-card payment options.
+            </p>
+          </div>
+
+          <div className="overflow-x-auto border border-[#D4AF37]/25 bg-black/75 mb-10">
+            <table className="w-full text-left border-collapse min-w-[760px]">
+              <thead>
+                <tr className="border-b border-[#D4AF37]/30 bg-[#0D162B]/90 text-xs uppercase tracking-wider text-[#D4AF37]">
+                  <th className="py-4 px-5">Private Itinerary</th>
+                  <th className="py-4 px-5">Duration</th>
+                  <th className="py-4 px-5">Low Season (May–Sep)<br /><span className="text-white/55 font-normal normal-case">2 Guests / 4 Guests (per couple)</span></th>
+                  <th className="py-4 px-5">Peak Season (Oct–Apr)<br /><span className="text-white/55 font-normal normal-case">2 Guests / 4 Guests (per couple)</span></th>
+                  <th className="py-4 px-5">Signature Highlights</th>
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-white/10 text-sm text-white/80">
+                <tr className="hover:bg-white/[0.02]">
+                  <td className="py-4 px-5 font-bold text-white">Imperial Cairo &amp; Private Nile Suite</td>
+                  <td className="py-4 px-5 text-[#D4AF37] font-semibold">7 Days</td>
+                  <td className="py-4 px-5">€14,800 <span className="text-white/50">/ €11,900</span></td>
+                  <td className="py-4 px-5">€16,900 <span className="text-white/50">/ €13,600</span></td>
+                  <td className="py-4 px-5 text-white/65 text-xs leading-relaxed">5★ Cairo Nile suite, VIP Grand Egyptian Museum, private Luxor–Aswan Dahabiya, senior Egyptologist, VIP airport fast-track.</td>
+                </tr>
+                <tr className="hover:bg-white/[0.02] bg-[#D4AF37]/[0.03]">
+                  <td className="py-4 px-5 font-bold text-white">Royal Egypt &amp; After-Hours Pyramids</td>
+                  <td className="py-4 px-5 text-[#D4AF37] font-semibold">10 Days</td>
+                  <td className="py-4 px-5">€24,500 <span className="text-white/50">/ €19,800</span></td>
+                  <td className="py-4 px-5">€28,900 <span className="text-white/50">/ €23,400</span></td>
+                  <td className="py-4 px-5 text-white/65 text-xs leading-relaxed">Private after-hours Great Pyramid access, full-charter boutique Dahabiya, Abu Simbel excursion, chauffeur fleet &amp; tarmac transfers.</td>
+                </tr>
+                <tr className="hover:bg-white/[0.02]">
+                  <td className="py-4 px-5 font-bold text-white">Sovereign Egypt &amp; Red Sea Private Jet</td>
+                  <td className="py-4 px-5 text-[#D4AF37] font-semibold">15 Days</td>
+                  <td className="py-4 px-5">€49,500 <span className="text-white/50">/ €36,800</span></td>
+                  <td className="py-4 px-5">€58,000 <span className="text-white/50">/ €42,500</span></td>
+                  <td className="py-4 px-5 text-white/65 text-xs leading-relaxed">Domestic AOC Light Jet hops (Cairo–Luxor–Aswan–Red Sea), private Nile Dahabiya, beachfront Red Sea villa, 24/7 dedicated concierge.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+            <div className="p-6 bg-black/80 border border-[#D4AF37]/25">
+              <h3 className="text-[#D4AF37] font-bold text-base mb-3">What Is Included in Every Private Tariff</h3>
+              <ul className="space-y-2 text-sm text-white/70">
+                <li className="flex items-start gap-2"><Check size={14} className="text-[#D4AF37] shrink-0 mt-1" /> 5-star luxury hotel suites &amp; private Nile Dahabiya accommodation with direct supplier confirmation codes.</li>
+                <li className="flex items-start gap-2"><Check size={14} className="text-[#D4AF37] shrink-0 mt-1" /> Dedicated senior Egyptologist guide, private air-conditioned executive chauffeur fleet, and VIP airport Fast-Track.</li>
+                <li className="flex items-start gap-2"><Check size={14} className="text-[#D4AF37] shrink-0 mt-1" /> Domestic Egypt flights (or vetted AOC domestic private jet flights on the 15-Day Sovereign Edition) &amp; all monument entrance permits.</li>
+                <li className="flex items-start gap-2"><Check size={14} className="text-[#D4AF37] shrink-0 mt-1" /> Written day-by-day schedule, clear cancellation &amp; refund terms, and 24/7 personal concierge desk.</li>
+              </ul>
+            </div>
+            <div className="p-6 bg-black/80 border border-white/10">
+              <h3 className="text-white font-bold text-base mb-3">Clearly Excluded (Quoted Transparently Upon Request)</h3>
+              <ul className="space-y-2 text-sm text-white/65">
+                <li className="flex items-start gap-2"><Shield size={14} className="text-[#D4AF37] shrink-0 mt-1" /> International commercial flights or international private jet charters (quoted per route via licensed AOC carriers starting from €4,500/hr for Light Jets).</li>
+                <li className="flex items-start gap-2"><Shield size={14} className="text-[#D4AF37] shrink-0 mt-1" /> Egypt entry visa fees (full VIP visa assistance provided upon arrival or pre-departure).</li>
+                <li className="flex items-start gap-2"><Shield size={14} className="text-[#D4AF37] shrink-0 mt-1" /> Personal gratuities/tipping, optional travel insurance, and peak festive surcharges (Dec 20 – Jan 5).</li>
+                <li className="flex items-start gap-2"><Shield size={14} className="text-[#D4AF37] shrink-0 mt-1" /> Protected payment methods supported: major credit cards, corporate invoicing, and verified bank transfer.</li>
+              </ul>
+            </div>
           </div>
         </div>
       </section>
