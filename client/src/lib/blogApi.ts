@@ -17,6 +17,7 @@ import {
 import { getStorage, ref, uploadBytes, getDownloadURL } from "firebase/storage";
 import { getFirebaseApp } from "./firebase-api";
 import { PRIORITY_SEO_BLOG_POSTS, type PriorityBlogPost } from "@shared/seo/priorityBlogPosts";
+import { deduplicateBlogPostImages } from "./zxMediaPool";
 
 export { PRIORITY_SEO_BLOG_POSTS };
 export type { PriorityBlogPost };
@@ -67,12 +68,33 @@ function isTestOrBrokenPost(id: string, slug: string, title: string, content: st
   );
 }
 
-// 1. جلب كافة المقالات من Firestore مع الدمج التلقائي للمقالات الثابتة
+let autoSeoCache: { posts: BlogPostItem[]; fetchedAt: number } | null = null;
+
+async function fetchAutoSeoPosts(): Promise<BlogPostItem[]> {
+  if (typeof window === "undefined") return [];
+  const now = Date.now();
+  if (autoSeoCache && now - autoSeoCache.fetchedAt < 5 * 60 * 1000) {
+    return autoSeoCache.posts;
+  }
+  try {
+    const res = await fetch("/api/autoseo-feed", { headers: { Accept: "application/json" } });
+    if (!res.ok) return [];
+    const data = await res.json();
+    const posts: BlogPostItem[] = Array.isArray(data?.posts) ? data.posts : [];
+    autoSeoCache = { posts, fetchedAt: now };
+    return posts;
+  } catch {
+    return [];
+  }
+}
+
+// 1. جلب كافة المقالات من Firestore مع الدمج التلقائي لمقالات AutoSEO والمقالات الثابتة
 export async function listAllBlogPosts(): Promise<BlogPostItem[]> {
+  const autoSeoPosts = await fetchAutoSeoPosts();
   try {
     const q = query(collection(db, "blog_posts"), orderBy("createdAt", "desc"));
     const snapshot = await getDocs(q);
-    const seenSlugs = new Set<string>();
+    const seenSlugs = new Set<string>(autoSeoPosts.map((p) => p.slug));
     const firestorePosts: BlogPostItem[] = [];
 
     for (const docSnap of snapshot.docs) {
@@ -127,10 +149,13 @@ export async function listAllBlogPosts(): Promise<BlogPostItem[]> {
         updatedAt: p.updatedAt,
       }));
 
-    return [...firestorePosts, ...staticPosts];
+    return deduplicateBlogPostImages([...autoSeoPosts, ...firestorePosts, ...staticPosts]);
   } catch (err) {
     console.warn("Error fetching blog posts from Firestore, falling back to static posts:", err);
-    return PRIORITY_SEO_BLOG_POSTS.map((p) => ({
+    const seen = new Set<string>(autoSeoPosts.map((p) => p.slug));
+    return deduplicateBlogPostImages([
+      ...autoSeoPosts,
+      ...PRIORITY_SEO_BLOG_POSTS.filter((p) => !seen.has(p.slug)).map((p) => ({
       id: String(p.id),
       slug: p.slug,
       title: p.title,
@@ -145,12 +170,16 @@ export async function listAllBlogPosts(): Promise<BlogPostItem[]> {
       viewCount: p.viewCount,
       createdAt: p.createdAt,
       updatedAt: p.updatedAt,
-    }));
+    }))]);
   }
 }
 
 // 2. جلب مقال بواسطة Slug
 export async function getBlogPostBySlug(slug: string): Promise<BlogPostItem | null> {
+  const autoSeoPosts = await fetchAutoSeoPosts();
+  const autoMatch = autoSeoPosts.find((p) => p.slug === slug);
+  if (autoMatch) return autoMatch;
+
   try {
     const q = query(collection(db, "blog_posts"), where("slug", "==", slug));
     const snapshot = await getDocs(q);
