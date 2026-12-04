@@ -4,7 +4,7 @@
  */
 import { useMemo } from "react";
 import { motion } from "framer-motion";
-import { Plane, Shield, Clock, Globe, Crown, ArrowRight, DollarSign } from "lucide-react";
+import { Plane, Shield, Clock, Globe, ArrowRight, DollarSign } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageMeta from "@/components/PageMeta";
@@ -16,7 +16,7 @@ const features = [
   { icon: Shield, title: "Safety First", desc: "Every operator is ARGUS or Wyvern certified. We never compromise on safety standards — regardless of urgency." },
   { icon: Clock, title: "On-Demand Departure", desc: "Depart when you decide. No check-in queues. No delays. Your aircraft holds its position for your exact departure time." },
   { icon: Globe, title: "Global Reach", desc: "Access to 40,000+ airports worldwide — including private strips unavailable to commercial aviation." },
-  { icon: Crown, title: "White-Glove Concierge", desc: "Bespoke catering, ground transport, hotel coordination, and in-flight services — managed by your personal aviation concierge." },
+  { icon: Shield, title: "White-Glove Concierge", desc: "Bespoke catering, ground transport, hotel coordination, and in-flight services — managed by your personal aviation concierge." },
   { icon: Shield, title: "Discretion Guaranteed", desc: "Absolute passenger confidentiality. Your manifest, itinerary, and travel details remain exclusively between you and us." },
 ];
 
@@ -26,24 +26,27 @@ const DEFAULT_FLEET = [
     capacity: "4–6 Passengers",
     range: "Up to 2,000 km",
     example: "Phenom 300, Citation CJ4",
+    pricePerHour: "€4,500 / flight hour",
     image: "/images/Luxury Airport Limo Service in Chicago.jpeg",
-    desc: "Perfect for short regional hops — Cairo to Sharm El Sheikh, or Cairo to Dubai — in supreme comfort.",
+    desc: "Perfect for short regional hops — Cairo to Sharm El Sheikh, or Cairo to Dubai — in supreme comfort. Custom quote based on aircraft, route, dates, and passengers.",
   },
   {
     name: "Midsize Jets",
     capacity: "7–9 Passengers",
     range: "Up to 4,500 km",
     example: "Citation XLS+, Hawker 900XP",
+    pricePerHour: "€7,200 / flight hour",
     image: "/images/Luxury Private Jet Interior with Warm Ambient Elegance ✨.jpeg",
-    desc: "The optimal balance of cabin comfort and range — ideal for Europe and Middle East routes.",
+    desc: "The optimal balance of cabin comfort and range — ideal for Europe and Middle East routes. Custom quote based on aircraft, route, dates, and passengers.",
   },
   {
     name: "Heavy Jets",
     capacity: "10–16 Passengers",
     range: "Up to 10,000 km",
     example: "Gulfstream G550, Falcon 7X",
+    pricePerHour: "€11,500 / flight hour",
     image: "/images/Luxury Private Jet Interior with Warm Ambient Elegance ✨.jpeg",
-    desc: "Full stand-up cabins, lay-flat beds, and intercontinental reach. The ultimate in private aviation.",
+    desc: "Full stand-up cabins, lay-flat beds, and intercontinental reach. Custom quote based on aircraft, route, dates, and passengers.",
     featured: true,
   },
 ];
@@ -70,7 +73,7 @@ export default function PrivateJet() {
     <>
       <PageMeta
         title="Private Jet Charter | VANIR GROUP"
-        description="Ultra-luxury private jet charter from Egypt and the Middle East. On-demand departures, global fleet access, white-glove service."
+        description="On-demand private jet charter for UHNW individuals, executives, and diplomatic delegations. Custom quote based on aircraft, route, dates & passengers — starting from €4,500/hr."
       />
       <Navbar />
 
@@ -78,14 +81,14 @@ export default function PrivateJet() {
       <section className="relative min-h-[80vh] flex items-center justify-center overflow-hidden bg-black">
         <div
           className="absolute inset-0 bg-cover bg-center"
-          style={{ backgroundImage: "url('/images/Luxury Private Jet Interior with Warm Ambient Elegance ✨.jpeg')" }}
+          style={{ backgroundImage: "url('/images/blog-global-50/88-first-class-vs-private-jet-comparison.jpg')" }}
         />
         <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/40 to-black" />
         <div className="relative z-10 text-center px-4 max-w-4xl mx-auto">
           <motion.div initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.8 }}>
             <div className="flex items-center justify-center gap-2 mb-4">
               <div className="h-px w-16 bg-[#D4AF37]" />
-              <Crown size={18} className="text-[#D4AF37]" />
+              <Shield size={18} className="text-[#D4AF37]" />
               <div className="h-px w-16 bg-[#D4AF37]" />
             </div>
             <h1 className="text-2xl sm:text-3xl md:text-4xl font-bold text-white tracking-tight mb-6 font-[var(--font-display)]">
@@ -194,6 +197,44 @@ export default function PrivateJet() {
 
       {/* Interactive Private Jet Charter & Route Calculator */}
       <SovereignJourneyArchitect />
+
+      {/* Charter Verification, AOC Licensing & Cost Transparency */}
+      <section className="py-16 bg-[#070B14] border-t border-[#D4AF37]/20">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="text-center max-w-3xl mx-auto mb-12">
+            <p className="text-[#D4AF37] text-xs uppercase tracking-[0.25em] font-semibold mb-3">
+              Aviation Transparency &amp; Client Protection
+            </p>
+            <h2 className="text-2xl md:text-3xl font-bold text-white mb-3 font-[var(--font-display)]">
+              Verified AOC Operators &amp; <span className="text-[#D4AF37]">Itemized Charter Pricing</span>
+            </h2>
+            <p className="text-white/65 text-sm leading-relaxed">
+              Published hourly figures (starting from €4,500/hr for Light Jets) are indicative flight-hour estimates. Every client receives a binding, line-item written charter quote and operator verification before any payment.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="p-6 bg-black/80 border border-white/10">
+              <h3 className="text-[#D4AF37] font-bold text-base mb-3">1. Licensed AOC Carriers &amp; Tail Verification</h3>
+              <p className="text-white/65 text-sm leading-relaxed">
+                VANIR coordinates charters exclusively through vetted, licensed Air Operator Certificate (AOC) carriers compliant with FAA Part 135, EASA, and ECAA standards. Before confirmation, you receive the operating airline name, exact aircraft tail number, insurance certificate, and crew safety record in writing.
+              </p>
+            </div>
+            <div className="p-6 bg-black/80 border border-white/10">
+              <h3 className="text-[#D4AF37] font-bold text-base mb-3">2. What Is Included vs. Quoted Per Route</h3>
+              <p className="text-white/65 text-sm leading-relaxed">
+                Hourly rates reflect aircraft, certified flight crew, standard fuel, and VIP catering. Every written quote separately itemizes positioning/repositioning legs, FBO &amp; airport handling fees, landing and overflight permits, crew overnight/standby time, and applicable taxes — with zero hidden surcharges.
+              </p>
+            </div>
+            <div className="p-6 bg-black/80 border border-white/10">
+              <h3 className="text-[#D4AF37] font-bold text-base mb-3">3. Protected Payments &amp; Written Cancellation Terms</h3>
+              <p className="text-white/65 text-sm leading-relaxed">
+                All charters and combined Egypt itineraries include a written day-by-day schedule, explicit cancellation and refund terms, direct hotel/cruise supplier confirmation codes, and protected payment options including major credit cards and corporate invoicing.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
 
       {/* CTA */}
       <section className="py-20 bg-black border-t border-[#D4AF37]/20">

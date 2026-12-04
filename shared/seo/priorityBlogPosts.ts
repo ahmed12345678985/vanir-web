@@ -442,7 +442,7 @@ How much does it cost to charter a private jet (*Was kostet es, einen Privatjet 
 ### 1. Very Light & Light Jets (4–7 Passengers)
 - **Representative Aircraft:** Embraer Phenom 300E, Cessna Citation CJ4, Pilatus PC-24
 - **Range:** Up to 2,500–3,500 km (Ideal for intra-European flights or domestic hops like Cairo to Luxor, Aswan, or Sharm El Sheikh)
-- **Indicative Hourly Rate:** **€3,200 – €4,500 per flight hour**
+- **Indicative Hourly Rate:** **Starting from €4,500 per flight hour** (itemized route quote provided in writing)
 
 ### 2. Midsize & Super-Midsize Jets (7–10 Passengers)
 - **Representative Aircraft:** Cessna Citation Latitude, Bombardier Challenger 350, Embraer Praetor 600, Hawker 900XP

@@ -4,11 +4,7 @@
  */
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
-import {
-  Eye, Target, Award, Users, Globe, Shield, Heart, Star,
-  Linkedin, Twitter, Mail, ChevronRight, Compass, MapPin,
-  TrendingUp, Calendar, Trophy, BadgeCheck, Medal, Crown
-} from "lucide-react";
+import { Eye, Target, Award, Users, Globe, Shield, Heart, Star, Linkedin, Twitter, Mail, ChevronRight, Compass, MapPin, TrendingUp, Calendar, Trophy, BadgeCheck, Medal } from "lucide-react";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import BackToTop from "@/components/BackToTop";
@@ -20,7 +16,7 @@ import type { SubPageHero } from "@/contexts/ThemeColorsProvider";
 
 /* ─── Image URLs ─── */
 const IMAGES = {
-  aboutHero: "/images/The_Nile_River_at_Cairo.jpg",
+  aboutHero: "/images/blog-50/42-licensed-category-a-operator-importance.jpg",
   ceo: "/ahmed-roshdi.png",
   coo: "/images/team/nadia-hassan.jpg",
   marketing: "/images/team/karim-farouk.jpg",
@@ -201,17 +197,17 @@ function OurStory() {
               Crafting Unforgettable<br />Travel Experiences
             </motion.h2>
             <motion.p variants={fadeUp} custom={2} className="text-white/60 leading-relaxed mb-4 sm:mb-6 text-sm sm:text-base">
-              Founded in 2010 in the heart of Cairo, VANIR GROUP began with a simple yet powerful vision: to transform the way people experience travel. What started as a small team of passionate travel enthusiasts has grown into one of Egypt's most trusted travel agencies.
+              Headquartered in Cairo and commercially registered in Egypt under the Internal Trade Development Authority (ITDA, 2023), VANIR GROUP brings together over a decade of luxury hospitality, bespoke Egypt touring, and private aviation coordination under one dedicated concierge desk.
             </motion.p>
             <motion.p variants={fadeUp} custom={3} className="text-white/60 leading-relaxed mb-6 sm:mb-8 text-sm sm:text-base">
-              Over the past 15 years, we have curated thousands of bespoke travel experiences, from the ancient wonders of Egypt to the pristine beaches of the Red Sea. Our commitment to excellence and personalized service has earned us the trust of over 50,000 satisfied travelers worldwide.
+              Every journey is delivered with written itemized itineraries, verified AOC aviation and 5-star hotel supplier confirmations, transparent cancellation and refund terms, and protected payment options including major credit cards.
             </motion.p>
             <motion.div variants={fadeUp} custom={4} className="grid grid-cols-2 gap-3 sm:gap-4 md:gap-6">
               {[
-                { icon: Globe, label: "Countries Covered", value: "45+" },
-                { icon: Users, label: "Happy Travelers", value: "50K+" },
-                { icon: Award, label: "Awards Won", value: "28" },
-                { icon: Star, label: "5-Star Reviews", value: "12K+" },
+                { icon: Globe, label: "Global Destinations", value: "100+" },
+                { icon: Users, label: "Concierge Availability", value: "24/7" },
+                { icon: Award, label: "Official Registry", value: "ITDA 2023" },
+                { icon: Star, label: "App Languages", value: "4 Langs" },
               ].map(({ icon: Icon, label, value }) => (
                         <div className="flex items-center gap-2 sm:gap-3">
                   <div className="w-10 h-10 sm:w-12 sm:h-12 border border-[var(--theme-primary)]/30 flex items-center justify-center shrink-0">
@@ -501,7 +497,7 @@ function AwardsSection() {
       category: "certification",
     },
     {
-      icon: Crown,
+      icon: Shield,
       title: "TripAdvisor Travelers' Choice",
       year: "2024",
       desc: "Awarded for consistently receiving outstanding reviews and being ranked in the top 10% of listings worldwide.",

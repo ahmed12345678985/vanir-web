@@ -1,23 +1,6 @@
 import { useState, useMemo } from "react";
 import { Link } from "wouter";
-import {
-  Plane,
-  Compass,
-  Shield,
-  Sparkles,
-  Clock,
-  Users,
-  Calendar,
-  CheckCircle2,
-  ArrowRight,
-  Award,
-  MapPin,
-  Gauge,
-  Crown,
-  Eye,
-  ChevronRight,
-  Zap,
-} from "lucide-react";
+import { Plane, Compass, Shield, Clock, Users, Calendar, CheckCircle2, ArrowRight, Award, MapPin, Gauge, Eye, ChevronRight, Zap } from "lucide-react";
 
 interface DepartureHub {
   id: string;
@@ -157,7 +140,7 @@ const AIRCRAFT_TIERS: AircraftTier[] = [
     name: "Light Jet",
     models: "Embraer Phenom 300E / Citation CJ4",
     maxPax: 7,
-    hourlyRateEur: 3600,
+    hourlyRateEur: 4500,
     emptyLegSavingPct: 32,
     speed: "839 km/h (Mach 0.78)",
     range: "3,723 km (2,010 NM)",
@@ -325,7 +308,7 @@ export default function SovereignJourneyArchitect() {
         {/* Header */}
         <div className="max-w-3xl mx-auto text-center mb-10 sm:mb-14">
           <span className="inline-flex items-center gap-2 px-4 py-1.5 bg-[#D4AF37]/10 border border-[#D4AF37]/35 text-[#D4AF37] text-xs uppercase tracking-[0.2em] mb-4">
-            <Sparkles size={14} /> Real-Time Private Aviation &amp; Sanctuary Configurator
+            <Compass size={14} /> Real-Time Private Aviation &amp; Sanctuary Configurator
           </span>
           <h2 className="font-[var(--font-display)] text-2xl sm:text-3xl md:text-4xl lg:text-5xl font-bold text-white mb-4 leading-tight">
             The Vanir Sovereign Journey &amp; Private Jet Architect™
@@ -546,7 +529,7 @@ export default function SovereignJourneyArchitect() {
             {/* Step 4: Sovereign Privileges */}
             <div className="pt-2 border-t border-white/10">
               <h3 className="text-xs uppercase tracking-[0.2em] text-[#D4AF37] font-bold flex items-center gap-2 mb-3">
-                <Crown size={15} /> 3. Sovereign Access &amp; Diplomatic Protocols
+                <Shield size={15} /> 3. Sovereign Access &amp; Diplomatic Protocols
               </h3>
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 {PRIVILEGES.map((priv) => {
