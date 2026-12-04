@@ -2,9 +2,9 @@ import { useState, useRef, useEffect } from "react";
 import { trpc } from "@/lib/trpc";
 import { Button } from "@/components/ui/button";
 import { AntigravityComposer } from "./AntigravityComposer";
-import { Compass, X, Send, Loader2, User, Shield, ChevronDown } from "lucide-react";
+import { Compass, X, Send, Loader2, User, Shield, ChevronDown, Maximize2 } from "lucide-react";
 import { Streamdown } from "streamdown";
-import { useLocation } from "wouter";
+import { useLocation, Link } from "wouter";
 
 interface ChatMessage {
   role: "user" | "assistant";
@@ -78,7 +78,15 @@ export function PublicAIConcierge() {
     "Royal Nile Cruise & Private Egyptologist",
   ];
 
-  if (location.startsWith("/admin")) return null;
+  if (
+    location.startsWith("/admin") ||
+    location === "/concierge" ||
+    location === "/ai-concierge" ||
+    location === "/ai" ||
+    location === "/ai-studio"
+  ) {
+    return null;
+  }
 
   return (
     <>
@@ -124,13 +132,24 @@ export function PublicAIConcierge() {
               </div>
             </div>
 
-            <button
-              onClick={() => setIsOpen(false)}
-              className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition"
-              aria-label="Close Concierge"
-            >
+            <div className="flex items-center gap-1">
+              <Link
+                href="/concierge"
+                onClick={() => setIsOpen(false)}
+                className="p-1.5 rounded-lg text-zinc-400 hover:text-[#E2BE5B] hover:bg-zinc-800 transition"
+                title="Open Full-Screen AI Concierge"
+                aria-label="Open Full-Screen AI Concierge"
+              >
+                <Maximize2 className="w-4 h-4" />
+              </Link>
+              <button
+                onClick={() => setIsOpen(false)}
+                className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition"
+                aria-label="Close Concierge"
+              >
               <ChevronDown className="w-5 h-5" />
-            </button>
+              </button>
+            </div>
           </div>
 
           {/* Messages Area */}

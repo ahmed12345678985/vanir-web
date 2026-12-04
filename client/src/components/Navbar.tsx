@@ -92,14 +92,8 @@ export default function Navbar() {
       ],
     },
     {
-      label: "AI Studio",
-      children: [
-        { label: "AI Travel Intelligence", href: "/ai" },
-        { label: "3D AI Image Studio", href: "/ai-image-generator" },
-        { label: "Marketing AI Suite", href: "/marketing" },
-        { label: "AI Dashboard", href: "/ai-dashboard" },
-        { label: "Pricing & Plans", href: "/pricing" },
-      ],
+      label: "AI Concierge",
+      href: "/concierge",
     },
   ];
 

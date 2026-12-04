@@ -24,6 +24,7 @@ const Programs = lazy(() => import("./pages/Programs"));
 const Services = lazy(() => import("./pages/Services"));
 const Vanir = lazy(() => import("./pages/Vanir"));
 const AIStudio = lazy(() => import("./pages/AIStudio"));
+const AIConcierge = lazy(() => import("./pages/AIConcierge"));
 const AIImageGenerator = lazy(() => import("./pages/AIImageGenerator"));
 const AIDashboard = lazy(() => import("./pages/AIDashboard"));
 const AIPricingPlans = lazy(() => import("./pages/AIPricingPlans"));
@@ -180,8 +181,10 @@ function Router() {
       <Route path={"/programs"} component={Programs} />
       <Route path={"/services"} component={Services} />
       <Route path={"/vanir"} component={Vanir} />
-      <Route path={"/ai"} component={AIStudio} />
-      <Route path={"/ai-studio"} component={AIStudio} />
+      <Route path={"/concierge"} component={AIConcierge} />
+      <Route path={"/ai-concierge"} component={AIConcierge} />
+      <Route path={"/ai"} component={AIConcierge} />
+      <Route path={"/ai-studio"} component={AIConcierge} />
       <Route path={"/ai-image-generator"} component={AIImageGenerator} />
       <Route path={"/ai-dashboard"} component={AIDashboard} />
       <Route path={"/ai-pricing"} component={AIStudio} />
