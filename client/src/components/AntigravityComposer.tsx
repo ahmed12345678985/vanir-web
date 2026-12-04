@@ -6,16 +6,18 @@ import {
   Zap,
   Mic,
   MicOff,
-  ArrowUp,
+  ArrowRight,
   Loader2,
   Plane,
   Building2,
   Compass,
   Globe,
   Paperclip,
-  Crown,
+  SlidersHorizontal,
   AudioLines,
   X,
+  Check,
+  Briefcase,
 } from "lucide-react";
 import { WinterFrostAccent } from "./WinterFrostAccent";
 
@@ -37,43 +39,48 @@ interface AntigravityComposerProps {
 }
 
 const PERSONAS = [
-  { id: "royal-concierge", label: "royal-concierge", desc: "24/7 VIP Travel & Itineraries" },
-  { id: "private-aviation", label: "private-aviation", desc: "Jets, Yachts & Fast-Track" },
-  { id: "egypt-specialist", label: "egypt-specialist", desc: "Pyramids, Nile & Dahabiyas" },
-  { id: "hotel-curator", label: "hotel-curator", desc: "5★ Palaces & Dubai Villas" },
+  { id: "royal-concierge", label: "vanir-concierge", desc: "24/7 Travel & Itineraries" },
+  { id: "private-aviation", label: "private-aviation", desc: "AOC Jets & Yachts" },
+  { id: "egypt-specialist", label: "egypt-specialist", desc: "Pyramids & Nile Dahabiyas" },
+  { id: "hotel-curator", label: "hotel-curator", desc: "5-Star Hotels & Villas" },
 ];
 
 const MODELS = [
-  { id: "vanir-pro", label: "VANIR Pro", tag: "Balanced" },
-  { id: "vanir-sovereign", label: "VANIR Sovereign", tag: "Deep" },
-  { id: "vanir-flash", label: "VANIR Flash", tag: "Instant" },
+  { id: "vanir-pro", label: "VANIR Pro", badge: "Balanced" },
+  { id: "vanir-sovereign", label: "VANIR Sovereign", badge: "Deep" },
+  { id: "vanir-flash", label: "VANIR Flash", badge: "Instant" },
 ];
 
-const QUICK_ACTIONS = [
+const CONTEXT_ACTIONS = [
+  {
+    icon: Paperclip,
+    label: "Files",
+    action: "file" as const,
+  },
   {
     icon: Plane,
-    label: "Live Global Flights",
-    prompt: "Find live First Class and Business Class flights from Cairo to Dubai with VIP airport fast-track.",
+    label: "Live Flights",
+    prompt: "Compare First Class and Business Class flights from Cairo to Dubai.",
   },
   {
     icon: Building2,
-    label: "5★ Hotels & Dubai Villas",
-    prompt: "Recommend top 5-star luxury hotels and private villas in Dubai for 4 guests.",
+    label: "5-Star Hotels & Villas",
+    prompt: "Recommend top 5-star hotels and private villas in Dubai for 4 guests.",
   },
   {
-    icon: Crown,
-    label: "Private Jet Charter",
-    prompt: "Prepare an itemized private jet charter quote (AOC carrier) from Europe to Cairo.",
+    icon: Briefcase,
+    label: "Private Jet Quote",
+    prompt: "Prepare an itemized AOC private jet charter quote from Europe to Cairo.",
   },
   {
     icon: Compass,
-    label: "Private Nile Dahabiya",
-    prompt: "Design a 10-day private luxury Egypt itinerary with a boutique Nile Dahabiya and after-hours Pyramids.",
+    label: "Egypt Itinerary",
+    prompt: "Design a 10-day private Egypt itinerary with a Nile Dahabiya and private Pyramids access.",
   },
   {
     icon: Globe,
-    label: "Global Visa Check",
-    prompt: "Check visa and passport entry requirements for Egypt, UAE, and Schengen countries.",
+    label: "Visa Requirements",
+    prompt: "Check visa entry requirements for Egypt, UAE, and Schengen countries.",
   },
 ];
 
@@ -98,7 +105,6 @@ export function AntigravityComposer({
   const fileInputRef = useRef<HTMLInputElement>(null);
   const recognitionRef = useRef<any>(null);
 
-  // Close popovers on outside click
   useEffect(() => {
     const onDocClick = (e: MouseEvent) => {
       if (wrapperRef.current && !wrapperRef.current.contains(e.target as Node)) {
@@ -109,12 +115,11 @@ export function AntigravityComposer({
     return () => document.removeEventListener("mousedown", onDocClick);
   }, []);
 
-  // Auto-resize textarea
   useEffect(() => {
     const el = textareaRef.current;
     if (!el) return;
     el.style.height = "auto";
-    el.style.height = `${Math.min(el.scrollHeight, 112)}px`;
+    el.style.height = `${Math.min(el.scrollHeight, 120)}px`;
   }, [value]);
 
   const triggerSend = (overrideText?: string) => {
@@ -169,7 +174,6 @@ export function AntigravityComposer({
 
   return (
     <div ref={wrapperRef} className="relative w-full">
-      {/* Hidden File Input for "+" Attach Action */}
       <input
         ref={fileInputRef}
         type="file"
@@ -185,47 +189,42 @@ export function AntigravityComposer({
         }}
       />
 
-      {/* Popover: "+" Quick Actions Menu */}
+      {/* Popover: Add Context ("+") — Antigravity Monochrome Style */}
       {openMenu === "plus" && (
-        <div className="absolute bottom-[calc(100%+12px)] left-0 z-50 w-64 rounded-2xl border border-white/15 bg-[#0B0F19]/95 backdrop-blur-xl shadow-2xl p-1.5 text-xs text-zinc-200">
-          <div className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-[#D4AF37]/85">
-            Quick VIP Actions
+        <div className="absolute bottom-[calc(100%+10px)] left-0 z-50 w-56 rounded-xl border border-white/[0.1] bg-[#181A20]/98 backdrop-blur-xl shadow-[0_18px_48px_rgba(0,0,0,0.75)] p-1.5 text-[12.5px] text-zinc-200">
+          <div className="px-2.5 py-1.5 text-[11px] font-medium text-zinc-400">
+            Add Context
           </div>
-          {QUICK_ACTIONS.map((item) => {
+          {CONTEXT_ACTIONS.map((item) => {
             const Icon = item.icon;
             return (
               <button
                 key={item.label}
                 type="button"
                 onClick={() => {
-                  onChange(item.prompt);
-                  setOpenMenu(null);
-                  textareaRef.current?.focus();
+                  if (item.action === "file") {
+                    fileInputRef.current?.click();
+                  } else if (item.prompt) {
+                    onChange(item.prompt);
+                    setOpenMenu(null);
+                    textareaRef.current?.focus();
+                  }
                 }}
-                className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-white/8 text-left transition-colors"
+                className="w-full flex items-center gap-2.5 px-2.5 py-1.5 rounded-lg hover:bg-white/[0.07] text-left transition-colors text-zinc-200"
               >
-                <Icon className="w-3.5 h-3.5 text-[#D4AF37] shrink-0" />
-                <span className="truncate font-medium">{item.label}</span>
+                <Icon className="w-3.5 h-3.5 text-zinc-400 shrink-0" />
+                <span className="truncate">{item.label}</span>
               </button>
             );
           })}
-          <div className="my-1 border-t border-white/10" />
-          <button
-            type="button"
-            onClick={() => fileInputRef.current?.click()}
-            className="w-full flex items-center gap-2.5 px-2.5 py-2 rounded-xl hover:bg-white/8 text-left transition-colors text-zinc-300"
-          >
-            <Paperclip className="w-3.5 h-3.5 text-sky-300 shrink-0" />
-            <span>Attach Itinerary or Document</span>
-          </button>
         </div>
       )}
 
-      {/* Popover: Specialist / Persona Selector */}
+      {/* Popover: Specialist Selector */}
       {openMenu === "persona" && (
-        <div className="absolute bottom-[calc(100%+12px)] left-6 z-50 w-60 rounded-2xl border border-white/15 bg-[#0B0F19]/95 backdrop-blur-xl shadow-2xl p-1.5 text-xs text-zinc-200">
-          <div className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-            Select AI Specialist
+        <div className="absolute bottom-[calc(100%+10px)] left-7 z-50 w-60 rounded-xl border border-white/[0.1] bg-[#181A20]/98 backdrop-blur-xl shadow-[0_18px_48px_rgba(0,0,0,0.75)] p-1.5 text-[12.5px] text-zinc-200">
+          <div className="px-2.5 py-1.5 text-[11px] font-medium text-zinc-400">
+            Specialist
           </div>
           {PERSONAS.map((p) => (
             <button
@@ -235,24 +234,27 @@ export function AntigravityComposer({
                 setPersona(p);
                 setOpenMenu(null);
               }}
-              className={`w-full text-left px-2.5 py-2 rounded-xl transition-colors ${
+              className={`w-full flex items-center justify-between gap-2 text-left px-2.5 py-2 rounded-lg transition-colors ${
                 persona.id === p.id
-                  ? "bg-[#D4AF37]/15 text-[#FFF2B8]"
-                  : "hover:bg-white/8 text-zinc-300"
+                  ? "bg-white/[0.08] text-white"
+                  : "hover:bg-white/[0.06] text-zinc-300"
               }`}
             >
-              <div className="font-semibold">{p.label}</div>
-              <div className="text-[10px] text-zinc-400">{p.desc}</div>
+              <div>
+                <div className="font-medium leading-tight">{p.label}</div>
+                <div className="text-[11px] text-zinc-500 mt-0.5">{p.desc}</div>
+              </div>
+              {persona.id === p.id && <Check className="w-3.5 h-3.5 text-zinc-200 shrink-0" />}
             </button>
           ))}
         </div>
       )}
 
-      {/* Popover: AI Model Selector */}
+      {/* Popover: Model Selector — Antigravity Monochrome Style */}
       {openMenu === "model" && (
-        <div className="absolute bottom-[calc(100%+12px)] left-20 z-50 w-52 rounded-2xl border border-white/15 bg-[#0B0F19]/95 backdrop-blur-xl shadow-2xl p-1.5 text-xs text-zinc-200">
-          <div className="px-2.5 py-1.5 text-[10px] font-bold uppercase tracking-wider text-zinc-400">
-            AI Intelligence Mode
+        <div className="absolute bottom-[calc(100%+10px)] left-24 z-50 w-64 rounded-xl border border-white/[0.1] bg-[#181A20]/98 backdrop-blur-xl shadow-[0_18px_48px_rgba(0,0,0,0.75)] p-1.5 text-[12.5px] text-zinc-200">
+          <div className="px-2.5 py-1.5 text-[11px] font-medium text-zinc-400">
+            Model
           </div>
           {MODELS.map((m) => (
             <button
@@ -262,24 +264,27 @@ export function AntigravityComposer({
                 setModel(m);
                 setOpenMenu(null);
               }}
-              className={`w-full flex items-center justify-between px-2.5 py-2 rounded-xl transition-colors ${
+              className={`w-full flex items-center justify-between px-2.5 py-2 rounded-lg transition-colors ${
                 model.id === m.id
-                  ? "bg-sky-500/15 text-sky-200"
-                  : "hover:bg-white/8 text-zinc-300"
+                  ? "bg-white/[0.08] text-white"
+                  : "hover:bg-white/[0.06] text-zinc-300"
               }`}
             >
-              <span className="font-semibold">{m.label}</span>
-              <span className="text-[10px] text-zinc-400">{m.tag}</span>
+              <span className="inline-flex items-center gap-2">
+                <Sparkles className="w-3.5 h-3.5 text-sky-400" />
+                <span className="font-medium">{m.label}</span>
+                <span className="text-[10px] px-1.5 py-0.5 rounded bg-white/[0.07] text-zinc-400">
+                  {m.badge}
+                </span>
+              </span>
+              {model.id === m.id && <Check className="w-3.5 h-3.5 text-zinc-200 shrink-0" />}
             </button>
           ))}
         </div>
       )}
 
-      {/* Main Antigravity Frosted Obsidian Composer Box */}
-      <div
-        className="relative rounded-2xl border border-white/15 bg-[#0B0E14]/95 shadow-[0_12px_40px_rgba(0,0,0,0.65)] transition-colors focus-within:border-[#D4AF37]/45"
-      >
-        {/* Live Accumulating Snowdrift + Frosted Crystal Ice Corners */}
+      {/* Main Antigravity Matte Obsidian Composer Frame */}
+      <div className="relative rounded-2xl border border-white/[0.12] bg-[#14161B] shadow-[0_10px_36px_rgba(0,0,0,0.55)] transition-colors focus-within:border-white/[0.22]">
         <WinterFrostAccent
           skyHeight={compact ? 48 : 66}
           maxDrift={compact ? 5 : 6.5}
@@ -287,10 +292,9 @@ export function AntigravityComposer({
         />
 
         <div className="relative z-20 px-3.5 pt-3 pb-2.5">
-          {/* Attachment Chip if attached */}
           {attachmentName && (
-            <div className="mb-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-white/8 border border-white/15 text-[11px] text-zinc-200">
-              <Paperclip className="w-3 h-3 text-[#D4AF37]" />
+            <div className="mb-2 inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md bg-white/[0.07] border border-white/[0.1] text-[11px] text-zinc-200">
+              <Paperclip className="w-3 h-3 text-zinc-400" />
               <span className="max-w-[180px] truncate">{attachmentName}</span>
               <button
                 type="button"
@@ -303,7 +307,6 @@ export function AntigravityComposer({
             </div>
           )}
 
-          {/* Input Textarea */}
           <textarea
             ref={textareaRef}
             value={value}
@@ -317,23 +320,22 @@ export function AntigravityComposer({
             placeholder={placeholder}
             disabled={disabled || isLoading}
             rows={1}
-            className="w-full bg-transparent text-[13px] leading-relaxed text-zinc-100 placeholder:text-zinc-500 resize-none outline-none max-h-28"
+            className="w-full bg-transparent text-[13.5px] leading-relaxed text-zinc-100 placeholder:text-zinc-500 resize-none outline-none max-h-28"
           />
 
-          {/* Bottom Controls Bar — Exact Antigravity Layout */}
+          {/* Bottom Controls Bar — Calm Antigravity Monochrome */}
           <div className="mt-2.5 flex items-center justify-between gap-1.5">
-            {/* Left Controls: + | Specialist | Model */}
             <div className="flex items-center gap-1 min-w-0 flex-wrap">
               <button
                 type="button"
                 onClick={() => setOpenMenu(openMenu === "plus" ? null : "plus")}
-                className={`w-6 h-6 rounded-lg flex items-center justify-center transition-colors ${
+                className={`w-6 h-6 rounded-md flex items-center justify-center transition-colors ${
                   openMenu === "plus"
-                    ? "bg-white/15 text-white"
-                    : "text-zinc-400 hover:text-white hover:bg-white/10"
+                    ? "bg-white/[0.12] text-white"
+                    : "text-zinc-400 hover:text-zinc-100 hover:bg-white/[0.07]"
                 }`}
-                title="Quick actions & attachments"
-                aria-label="Quick actions"
+                title="Add Context"
+                aria-label="Add Context"
               >
                 <Plus className="w-3.5 h-3.5" />
               </button>
@@ -341,18 +343,18 @@ export function AntigravityComposer({
               <button
                 type="button"
                 onClick={() => setOpenMenu(openMenu === "persona" ? null : "persona")}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] text-zinc-300 hover:text-white hover:bg-white/8 transition-colors max-w-[125px]"
-                title="Switch AI Specialist"
+                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[11.5px] text-zinc-300 hover:text-white hover:bg-white/[0.07] transition-colors max-w-[135px]"
+                title="Select Specialist"
               >
-                <Crown className="w-3 h-3 text-[#D4AF37] shrink-0" />
+                <SlidersHorizontal className="w-3 h-3 text-zinc-400 shrink-0" />
                 <span className="truncate">{persona.label}</span>
               </button>
 
               <button
                 type="button"
                 onClick={() => setOpenMenu(openMenu === "model" ? null : "model")}
-                className="inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] text-zinc-300 hover:text-white hover:bg-white/8 transition-colors"
-                title="Switch AI Model"
+                className="inline-flex items-center gap-1.5 px-2 py-1 rounded-md text-[11.5px] text-zinc-300 hover:text-white hover:bg-white/[0.07] transition-colors"
+                title="Select Model"
               >
                 <Sparkles className="w-3 h-3 text-sky-400 shrink-0" />
                 <span className="truncate">{model.label}</span>
@@ -360,20 +362,20 @@ export function AntigravityComposer({
               </button>
             </div>
 
-            {/* Right Controls: Turbo | Mic | Circular Action Button */}
             <div className="flex items-center gap-1.5 shrink-0">
               <button
                 type="button"
                 onClick={() => setTurbo((prev) => !prev)}
-                className={`inline-flex items-center gap-1 px-2 py-1 rounded-lg text-[11px] font-medium transition-colors ${
+                className={`inline-flex items-center gap-1 px-2 py-1 rounded-md text-[11.5px] transition-colors ${
                   turbo
-                    ? "text-zinc-100 bg-white/8 hover:bg-white/12"
-                    : "text-zinc-500 hover:text-zinc-300 hover:bg-white/5"
+                    ? "text-zinc-200 hover:bg-white/[0.08]"
+                    : "text-zinc-500 hover:text-zinc-300 hover:bg-white/[0.05]"
                 }`}
-                title={turbo ? "Turbo mode enabled (fast VIP answers)" : "Detailed mode"}
+                title={turbo ? "Turbo mode enabled" : "Deep mode enabled"}
               >
-                <Zap className={`w-3 h-3 ${turbo ? "text-[#E2BE5B]" : "text-zinc-500"}`} />
+                <Zap className="w-3 h-3 text-zinc-400" />
                 <span>{turbo ? "Turbo" : "Deep"}</span>
+                <ChevronDown className="w-2.5 h-2.5 text-zinc-500" />
               </button>
 
               <button
@@ -382,7 +384,7 @@ export function AntigravityComposer({
                 className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors ${
                   listening
                     ? "bg-red-500/20 text-red-400 animate-pulse"
-                    : "text-zinc-400 hover:text-white hover:bg-white/10"
+                    : "text-zinc-400 hover:text-white hover:bg-white/[0.08]"
                 }`}
                 title={listening ? "Stop voice input" : "Voice dictation"}
                 aria-label="Voice input"
@@ -400,18 +402,18 @@ export function AntigravityComposer({
                   }
                 }}
                 disabled={isLoading || disabled}
-                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all shadow-md ${
+                className={`w-8 h-8 rounded-full flex items-center justify-center transition-all ${
                   hasText
-                    ? "bg-gradient-to-br from-[#FFF2B8] via-[#D4AF37] to-[#9C7214] text-black hover:scale-105"
-                    : "bg-zinc-100 text-zinc-950 hover:bg-white hover:scale-105"
+                    ? "bg-[#4C8DF6] hover:bg-[#5E99F8] text-white shadow-md"
+                    : "bg-zinc-100 hover:bg-white text-zinc-950"
                 } disabled:opacity-50`}
-                title={hasText ? "Send message" : "Quick VIP Actions"}
-                aria-label={hasText ? "Send message" : "Quick actions"}
+                title={hasText ? "Send message" : "Add Context"}
+                aria-label={hasText ? "Send message" : "Add Context"}
               >
                 {isLoading ? (
                   <Loader2 className="w-4 h-4 animate-spin" />
                 ) : hasText ? (
-                  <ArrowUp className="w-4 h-4 stroke-[2.5]" />
+                  <ArrowRight className="w-4 h-4 stroke-[2.25]" />
                 ) : (
                   <AudioLines className="w-4 h-4" />
                 )}

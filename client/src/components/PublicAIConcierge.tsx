@@ -1,8 +1,6 @@
 import { useState, useRef, useEffect } from "react";
-import { trpc } from "@/lib/trpc";
-import { Button } from "@/components/ui/button";
-import { AntigravityComposer } from "./AntigravityComposer";
-import { Compass, X, Send, Loader2, User, Shield, ChevronDown, Maximize2 } from "lucide-react";
+import { AntigravityComposer, type AntigravityComposerMeta } from "./AntigravityComposer";
+import { X, Loader2, ChevronDown, Maximize2, Sparkles } from "lucide-react";
 import { Streamdown } from "streamdown";
 import { useLocation, Link } from "wouter";
 
@@ -11,72 +9,85 @@ interface ChatMessage {
   content: string;
 }
 
+const SYSTEM_INSTRUCTION =
+  "You are VANIR AI Concierge for VANIR GROUP (vanirgroup.com). Reply in the user's language (Arabic, English, Russian, or German). Be concise, refined, and helpful on luxury Egypt tours, 5-star hotels, Dubai villas, First Class flights, and AOC private jet charters (starting from €4,500/hr).";
+
 export function PublicAIConcierge() {
   const [location] = useLocation();
   const [isOpen, setIsOpen] = useState(false);
   const [input, setInput] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const [messages, setMessages] = useState<ChatMessage[]>([
     {
       role: "assistant",
       content:
-        "👑 **Welcome to Vanir Travel Group**\n\nI am your **AI Luxury Travel Concierge**. I am delighted to assist you in designing bespoke itineraries, private jet charters, royal Nile cruises, VIP airport fast track, and 5-star hotel accommodations in Egypt and worldwide.\n\nHow may I elevate your travel experience today?",
+        "Welcome to **VANIR Concierge**. How may I help plan your flights, 5-star hotels, private villas, or bespoke Egypt itinerary today?",
     },
   ]);
 
   const messagesEndRef = useRef<HTMLDivElement>(null);
 
-  const scrollToBottom = () => {
-    messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
-  };
-
   useEffect(() => {
     if (isOpen) {
-      scrollToBottom();
+      messagesEndRef.current?.scrollIntoView({ behavior: "smooth" });
     }
-  }, [messages, isOpen]);
+  }, [messages, isOpen, isLoading]);
 
-  const chatMutation = trpc.aiCommand.publicChat.useMutation({
-    onSuccess: (data) => {
-      setMessages((prev) => [
-        ...prev,
-        { role: "assistant", content: data.response },
-      ]);
-    },
-    onError: () => {
+  const handleSend = async (text?: string, meta?: AntigravityComposerMeta) => {
+    const messageText = (text || input).trim();
+    if (!messageText || isLoading) return;
+
+    const nextMessages: ChatMessage[] = [
+      ...messages,
+      { role: "user", content: messageText },
+    ];
+    setMessages(nextMessages);
+    setInput("");
+    setIsLoading(true);
+
+    try {
+      const res = await fetch("/api/gemini", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          action: "chat",
+          provider: "auto",
+          systemInstruction: `${SYSTEM_INSTRUCTION}${
+            meta ? ` Specialist: ${meta.persona}.` : ""
+          }`,
+          temperature: meta?.turbo ? 0.6 : 0.75,
+          maxOutputTokens: 900,
+          contents: nextMessages.slice(-10).map((m) => ({
+            role: m.role === "assistant" ? "model" : "user",
+            parts: [{ text: m.content }],
+          })),
+        }),
+      });
+      const data: any = await res.json();
+      const reply = String(data?.text || data?.reply || "").trim();
       setMessages((prev) => [
         ...prev,
         {
           role: "assistant",
           content:
-            "✨ Welcome to Vanir Travel Group. You can connect directly with our royal concierge team via [Contact Us](/contact) or [Book a Journey](/booking) for immediate personalized assistance.",
+            reply ||
+            "You can reach our 24/7 concierge team directly via [Contact Us](/contact) or WhatsApp `+20 112 398 8882`.",
         },
       ]);
-    },
-  });
-
-  const handleSend = (text?: string) => {
-    const messageText = (text || input).trim();
-    if (!messageText || chatMutation.isPending) return;
-
-    const newMessages: ChatMessage[] = [
-      ...messages,
-      { role: "user", content: messageText },
-    ];
-    setMessages(newMessages);
-    setInput("");
-
-    chatMutation.mutate({
-      messages: newMessages.map((m) => ({ role: m.role, content: m.content })),
-    });
+    } catch {
+      setMessages((prev) => [
+        ...prev,
+        {
+          role: "assistant",
+          content:
+            "Our 24/7 concierge team is ready to assist via [Contact Us](/contact) or `+20 112 398 8882`.",
+        },
+      ]);
+    } finally {
+      setIsLoading(false);
+    }
   };
-
-  const suggestions = [
-    "5-Day Luxury Cairo & Luxor Itinerary",
-    "Private Jet Charter & VIP Airport Fast Track",
-    "Exclusive Seasonal Offers & Royal Packages",
-    "Royal Nile Cruise & Private Egyptologist",
-  ];
 
   if (
     location.startsWith("/admin") ||
@@ -90,142 +101,80 @@ export function PublicAIConcierge() {
 
   return (
     <>
-      {/* Floating Toggle Button */}
+      {/* Subtle Monochrome Floating Toggle Button */}
       <div className="fixed bottom-6 right-6 z-50 flex flex-col items-end">
-        {!isOpen && (
-          <div className="mb-2 hidden sm:flex items-center gap-1.5 px-3 py-1 rounded-full bg-[#0d1117] text-zinc-200 text-xs border border-zinc-800 shadow-xl">
-            <img src="/icons/travel-3d/ai-concierge-icon.webp" alt="" className="w-4 h-4 object-contain shrink-0" />
-            <span>AI Concierge</span>
-          </div>
-        )}
-
         <button
           onClick={() => setIsOpen(!isOpen)}
-          className="group w-14 h-14 rounded-full bg-[#0d1117] border border-[#D4A853]/50 hover:border-[#D4A853] flex items-center justify-center text-[#D4A853] shadow-2xl hover:scale-105 active:scale-95 transition-all duration-200 overflow-hidden p-1.5"
+          className="w-12 h-12 rounded-full bg-[#14161B] border border-white/[0.16] hover:border-white/[0.3] flex items-center justify-center text-zinc-100 shadow-2xl hover:scale-105 active:scale-95 transition-all"
           aria-label="Open AI Concierge"
         >
           {isOpen ? (
             <X className="w-5 h-5 text-zinc-300" />
           ) : (
-            <img src="/icons/travel-3d/ai-concierge-icon.webp" alt="AI Concierge" className="w-10 h-10 object-contain" />
+            <Sparkles className="w-5 h-5 text-sky-400" />
           )}
         </button>
       </div>
 
-      {/* Concierge Chat Modal Window */}
+      {/* Floating Concierge Drawer */}
       {isOpen && (
-        <div className="fixed bottom-24 right-4 sm:right-6 w-[94vw] sm:w-[440px] h-[560px] max-h-[82vh] z-50 rounded-2xl border border-zinc-800 bg-[#0d1117] shadow-2xl flex flex-col overflow-visible text-zinc-100">
-          {/* Modal Header */}
-          <div className="px-4 py-3 border-b border-zinc-800 bg-[#0d1117] flex items-center justify-between">
-            <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-zinc-900 border border-[#D4A853]/30 flex items-center justify-center p-1">
-                <img src="/icons/travel-3d/ai-concierge-icon.webp" alt="" className="w-6 h-6 object-contain" />
-              </div>
-              <div>
-                <h3 className="text-sm font-bold text-zinc-100 font-serif leading-tight">
-                  VANIR AI Concierge
-                </h3>
-                <p className="text-[10px] text-zinc-400 flex items-center gap-1">
-                  <span className="w-1.5 h-1.5 rounded-full bg-[#D4A853] inline-block" />
-                  24/7 VIP Travel Specialist
-                </p>
-              </div>
-            </div>
-
+        <div className="fixed bottom-22 right-4 sm:right-6 w-[94vw] sm:w-[430px] h-[540px] max-h-[82vh] z-50 rounded-2xl border border-white/[0.1] bg-[#0C0E12] shadow-2xl flex flex-col overflow-visible text-zinc-100">
+          <div className="px-4 py-3 border-b border-white/[0.07] bg-[#101216] rounded-t-2xl flex items-center justify-between">
+            <span className="text-[13px] font-medium text-zinc-200">
+              VANIR AI Concierge
+            </span>
             <div className="flex items-center gap-1">
               <Link
                 href="/concierge"
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-zinc-400 hover:text-[#E2BE5B] hover:bg-zinc-800 transition"
-                title="Open Full-Screen AI Concierge"
-                aria-label="Open Full-Screen AI Concierge"
+                className="p-1.5 rounded-md text-zinc-400 hover:text-white hover:bg-white/[0.08] transition"
+                title="Open Full Screen"
+                aria-label="Open Full Screen"
               >
-                <Maximize2 className="w-4 h-4" />
+                <Maximize2 className="w-3.5 h-3.5" />
               </Link>
               <button
                 onClick={() => setIsOpen(false)}
-                className="p-1.5 rounded-lg text-zinc-400 hover:text-zinc-200 hover:bg-zinc-800 transition"
+                className="p-1.5 rounded-md text-zinc-400 hover:text-white hover:bg-white/[0.08] transition"
                 aria-label="Close Concierge"
               >
-              <ChevronDown className="w-5 h-5" />
+                <ChevronDown className="w-4 h-4" />
               </button>
             </div>
           </div>
 
-          {/* Messages Area */}
-          <div className="flex-1 overflow-y-auto p-4 space-y-3 text-xs">
+          <div className="flex-1 overflow-y-auto p-4 space-y-4 text-[13px]">
             {messages.map((msg, idx) => (
               <div
                 key={idx}
-                className={`flex gap-2.5 ${
-                  msg.role === "user" ? "flex-row-reverse" : "flex-row"
-                }`}
+                className={`flex ${msg.role === "user" ? "justify-end" : "justify-start"}`}
               >
-                <div
-                  className={`w-6 h-6 rounded-full flex items-center justify-center shrink-0 mt-1 ${
-                    msg.role === "user"
-                      ? "bg-zinc-800 text-zinc-300"
-                      : "bg-zinc-900 text-[#D4A853] border border-zinc-800"
-                  }`}
-                >
-                  {msg.role === "user" ? (
-                    <User className="w-3.5 h-3.5" />
-                  ) : (
-                    <img src="/icons/travel-3d/ai-concierge-icon.webp" alt="" className="w-4 h-4 object-contain" />
-                  )}
-                </div>
-
-                <div
-                  className={`max-w-[82%] rounded-xl px-3.5 py-2.5 leading-relaxed ${
-                    msg.role === "user"
-                      ? "bg-[#D4A853] text-black font-medium"
-                      : "bg-zinc-900 border border-zinc-800 text-zinc-200"
-                  }`}
-                >
-                  {msg.role === "assistant" ? (
-                    <div className="prose prose-invert prose-xs max-w-none prose-p:my-1 prose-headings:text-zinc-100">
-                      <Streamdown>{msg.content}</Streamdown>
-                    </div>
-                  ) : (
-                    msg.content
-                  )}
-                </div>
+                {msg.role === "user" ? (
+                  <div className="max-w-[82%] rounded-2xl px-3.5 py-2 bg-[#1B1E25] border border-white/[0.07] text-zinc-100 leading-relaxed">
+                    {msg.content}
+                  </div>
+                ) : (
+                  <div className="max-w-[94%] prose prose-invert prose-sm text-zinc-200 leading-relaxed">
+                    <Streamdown>{msg.content}</Streamdown>
+                  </div>
+                )}
               </div>
             ))}
-
-            {chatMutation.isPending && (
-              <div className="flex gap-2 items-center text-zinc-400 text-xs bg-zinc-900 p-2.5 rounded-xl border border-zinc-800 w-fit">
-                <Loader2 className="w-3.5 h-3.5 animate-spin text-[#D4A853]" />
-                <span>Curating recommendations...</span>
+            {isLoading && (
+              <div className="inline-flex items-center gap-2 text-xs text-zinc-400">
+                <Loader2 className="w-3.5 h-3.5 animate-spin" />
+                <span>Thinking...</span>
               </div>
             )}
-
             <div ref={messagesEndRef} />
           </div>
 
-          {/* Suggestion Chips */}
-          <div className="px-3 py-2 bg-[#0d1117] border-t border-zinc-800 overflow-x-auto no-scrollbar">
-            <div className="flex gap-1.5 whitespace-nowrap">
-              {suggestions.map((sug, i) => (
-                <button
-                  key={i}
-                  onClick={() => handleSend(sug)}
-                  disabled={chatMutation.isPending}
-                  className="text-[10px] bg-zinc-900 hover:bg-zinc-800 text-zinc-300 hover:text-[#D4A853] px-2.5 py-1 rounded-full border border-zinc-800 transition shrink-0"
-                >
-                  {sug}
-                </button>
-              ))}
-            </div>
-          </div>
-
-          {/* Antigravity Winter Frosted Composer Bar */}
-          <div className="p-3 bg-[#090C12] border-t border-zinc-800/80 rounded-b-2xl">
+          <div className="p-3 bg-[#0C0E12] border-t border-white/[0.07] rounded-b-2xl">
             <AntigravityComposer
               value={input}
               onChange={setInput}
-              onSend={(text) => handleSend(text)}
-              isLoading={chatMutation.isPending}
+              onSend={(text, meta) => handleSend(text, meta)}
+              isLoading={isLoading}
               placeholder="Ask anything, @ to mention, / for actions"
               compact
             />
