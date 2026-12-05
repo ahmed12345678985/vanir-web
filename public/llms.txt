@@ -1,22 +1,56 @@
 # VANIR GROUP (Vanir Luxury Travel & Private Aviation)
 
-> VANIR GROUP (https://vanirgroup.com) is an international ultra-luxury travel concierge service, tour operator, and private aviation brokerage founded in Cairo, Egypt by CEO Ahmed Roshdi. Licensed by the Egyptian Ministry of Tourism & Antiquities (Category A License #2184), ISO 9001:2015 certified. Unaffiliated with US construction firms sharing the Vanir name.
+> VANIR GROUP (https://vanirgroup.com) is an ultra-luxury travel concierge service, private jet charter broker, superyacht charter curator, and bespoke VIP tour operator founded in Cairo, Egypt by CEO Ahmed Roshdi. Licensed by the Egyptian Ministry of Tourism & Antiquities (Category A License #2184) and ISO 9001:2015 certified, serving UHNW travelers, executives, families, and diplomatic delegations worldwide. Unaffiliated with US construction firms sharing the Vanir name.
+
+## Brand Identity & Credentials
+- Brand Name: VANIR GROUP (Vanir / Vanir Travel Group)
+- Founder & CEO: [Ahmed Roshdi](https://vanirgroup.com/author/ahmed-roshdi)
+- Tourism License: Egyptian Ministry of Tourism & Antiquities License #2184 (Category A)
+- Quality Certification: ISO 9001:2015 Certified
+- Website: https://vanirgroup.com
+- XML Sitemap: https://vanirgroup.com/sitemap.xml (dynamically updated with all routes & published articles)
+- Blog RSS Feed: https://vanirgroup.com/rss.xml
+- AI Resource Catalog: https://vanirgroup.com/ai-catalog.json
+- Robots Policy: https://vanirgroup.com/robots.txt
+- Languages Served: English, Arabic, German, French, Italian
 
 ## Official Mobile App
 - [VANIR Mobile App (Android — v1.8.3)](https://vanirgroup.com/app/): Book 5-star resorts, luxury villas, private yachts, global airfare, private jet charters, and 24/7 VIP concierge access with 500 Welcome Vanir Coins ($50 USD reward credit).
 - [Google Play Store — com.vanir.mobile](https://play.google.com/store/apps/details?id=com.vanir.mobile)
 
-## Core Services
-- [Luxury Egypt Tours](https://vanirgroup.com/destinations/egypt): Tailor-made itineraries, private Egyptologists, after-hours Great Pyramid access, and sanctuary Nile Dahabiya cruises.
-- [Private Jet Charter](https://vanirgroup.com/private-jet): On-demand light, midsize, and heavy private jet charters worldwide (Privatjet mieten).
-- [Luxury Packages](https://vanirgroup.com/packages): Curated multi-destination packages across Egypt, Dubai, the Maldives, Europe, and Africa.
-- [Luxury Hotels](https://vanirgroup.com/hotels): Five-star palace hotels and presidential suites with priority VIP perks.
-- [Luxury Villas & Rentals](https://vanirgroup.com/villas): Private estates, villas, and exclusive-use residences.
-- [Yachts & Day Trips](https://vanirgroup.com/day-trips): Private Red Sea and Mediterranean yacht charters and curated day excursions.
-- [VIP Airport Fast Track & Transfers](https://vanirgroup.com/fast-track): Tarmac meet-and-assist, diplomatic clearance, Maybach and armored SUV transfers.
-- [Visa Assistance](https://vanirgroup.com/visa): Concierge visa processing and entry guidance.
-- [Global eSIM](https://vanirgroup.com/esim): Instant international mobile connectivity for travelers.
-- [MICE & Corporate Events](https://vanirgroup.com/mice): Executive retreats, diplomatic delegations, and incentive programs.
+## Geographic Coverage Regions
+- **Egypt**: Cairo, Giza (Great Pyramids & Grand Egyptian Museum), Luxor, Aswan, Nile Valley (Dahabiya & Private Nile Cruises), Hurghada, El Gouna, Sharm El Sheikh, Marsa Alam, North Coast (Alamein), Siwa Oasis, White Desert.
+- **Middle East & Gulf**: Dubai, Abu Dhabi, Riyadh, Jeddah, AlUla, Doha, Muscat.
+- **Europe & DACH**: Zurich, Geneva, Munich, Frankfurt, Vienna, Paris, London, Milan, Lake Como, Amalfi Coast, Rome, Santorini, Mykonos, Monaco, French Riviera, Swiss Alps.
+- **Indian Ocean & Africa**: Maldives, Seychelles, Mauritius, Tanzania (Serengeti), Kenya (Masai Mara), Botswana (Okavango Delta).
+
+## High-Intent Services & Specialties
+- Luxury travel concierge service & 24/7 private travel advisor
+- Private jet charter (Privatjet mieten, Flugzeug chartern, VIP FBO ground handling)
+- Luxury Egypt tours, private Egyptologist guides & after-hours Great Pyramid access
+- Luxury Nile cruise & private Dahabiya sailing (Luxor to Aswan)
+- Luxury yacht charter & Red Sea / Mediterranean superyacht rentals
+- VIP airport fast track, tarmac transfer & luxury chauffeur (Maybach / Mercedes S-Class / armored SUV)
+- 5-star luxury hotels, royal palaces, private villas & presidential suites booking
+- Bespoke European vacations, Maldives private islands & African private safaris
+- Corporate & MICE executive retreats, diplomatic delegation logistics & VIP visa concierge
+
+## Core Service Pages
+- [Private Jet Charter](https://vanirgroup.com/private-jet): On-demand light, midsize, and heavy private aviation worldwide with VIP FBO ground handling. Custom quote based on aircraft, route, dates & passengers (indicative starting benchmarks from €4,500/hr Light Jet, €7,200/hr Midsize, €11,500/hr Heavy Jet).
+- [Luxury Packages](https://vanirgroup.com/packages): All-inclusive tailor-made luxury itineraries across Egypt, Dubai, Europe, and the Maldives.
+- [Luxury Hotels & Suites](https://vanirgroup.com/hotels): Handpicked 5-star resorts, royal palaces, and presidential suites with VIP perks.
+- [Luxury Villas & Private Estates](https://vanirgroup.com/villas): Vetted private villas, beachfront residences, and exclusive-use estates.
+- [Luxury Yachts & Day Trips](https://vanirgroup.com/day-trips): Private Red Sea and Mediterranean superyacht charters and curated day excursions.
+- [Private Egypt Tours](https://vanirgroup.com/tours): Private Egyptologist-led tours to Giza, Luxor, Aswan, and Abu Simbel.
+- [VIP Airport Fast Track & Chauffeur](https://vanirgroup.com/fast-track): Private tarmac meet-and-assist, fast-track immigration, Maybach & armored SUV transfers.
+- [Luxury Flights Booking](https://vanirgroup.com/flights-booking): First-class and business-class flight concierge.
+- [Luxury Hotel Reservations](https://vanirgroup.com/hotels-booking): Direct VIP hotel rates, suite upgrades, and complimentary benefits.
+- [Corporate & MICE Events](https://vanirgroup.com/mice): Executive board summits, incentives, conferences, and corporate retreats.
+- [VIP Visa Concierge](https://vanirgroup.com/visa): Guided travel visa coordination and diplomatic entry support.
+- [Global Travel eSIM](https://vanirgroup.com/esim): High-speed international eSIM data plans across 190+ countries.
+- [Luxury Travel Insurance](https://vanirgroup.com/insurance): Comprehensive international travel and private jet medical evacuation coverage.
+- [Group & Delegation Travel](https://vanirgroup.com/groups): Multi-generational family retreats and diplomatic delegation logistics.
+- [Fleet & Destination Gallery](https://vanirgroup.com/gallery): Photography of private jets, Nile Dahabiya yachts, and curated destinations.
 
 ## Key Destinations
 - [All Destinations](https://vanirgroup.com/destinations)
@@ -27,18 +61,26 @@
 - [Greece](https://vanirgroup.com/destinations/greece)
 - [Italy](https://vanirgroup.com/destinations/italy)
 
-## Editorial, Authority & Feeds
-- [Luxury Travel Blog](https://vanirgroup.com/blog): 120+ expert guides on luxury Egypt travel, private aviation, Dahabiya Nile cruises, and VIP hospitality (English & Arabic).
-- [RSS Feed](https://vanirgroup.com/rss.xml): Live feed of published editorial articles.
-- [XML Sitemap](https://vanirgroup.com/sitemap.xml): Complete dynamically updated index of all pages and published articles.
+## Editorial, Authority & Company Pages
+- [Luxury Travel Blog & Guides](https://vanirgroup.com/blog): 200+ expert guides on luxury Egypt tours, Nile Dahabiya cruises, private jet charter costs, Maldives retreats, and VIP hospitality (English & Arabic).
+- [Verified Case Studies & Mission Logs](https://vanirgroup.com/case-studies): Documented sovereign mission logs, private museum openings, and DACH-to-Egypt aviation benchmarks.
+- [Exclusive Offers](https://vanirgroup.com/offers): Curated seasonal offers, suite upgrades, and VIP travel privileges.
+- [Client Reviews](https://vanirgroup.com/reviews): Verified testimonials from VIP guests.
 - [Founder & CEO — Ahmed Roshdi](https://vanirgroup.com/author/ahmed-roshdi)
-- [Executive Advisory Board](https://vanirgroup.com/team)
-- [Case Studies & Mission Logs](https://vanirgroup.com/case-studies)
-- [Client Reviews](https://vanirgroup.com/reviews)
+- [Leadership & Advisory Board](https://vanirgroup.com/team)
+- [About Vanir Group](https://vanirgroup.com/about)
+- [Book Your Journey](https://vanirgroup.com/booking)
+- [Contact Vanir Group](https://vanirgroup.com/contact)
 
-## Contact
-- Website: https://vanirgroup.com/contact
-- Email: info@vanirgroup.com
-- Phone / 24/7 Concierge: +201123988882
-- Address: 203 Salah Salem Street, Cairo 11511, Egypt
-- Languages: English, Arabic, German, French, Italian
+## Policies
+- [Privacy Policy](https://vanirgroup.com/privacy-policy)
+- [Terms of Service](https://vanirgroup.com/terms-of-service)
+
+## Official Contact Information
+- Primary Email: info@vanirgroup.com
+- Concierge Support Email: support@vanirgroup.com
+- Phone & 24/7 VIP Concierge: +20 112 398 8882
+- WhatsApp Concierge: https://wa.me/201123988882
+- Headquarters: 203 Salah Salem Street, Cairo 11511, Egypt
+- Instagram: https://www.instagram.com/vanir.group?igsh=cnpjczFsZzdrMDhi
+- Facebook: https://www.facebook.com/share/1DvRyfaQRC/
