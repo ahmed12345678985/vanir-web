@@ -1,0 +1,46 @@
+{
+  "$schema": "https://agenticresourcediscovery.org/spec/v1/schema.json",
+  "version": "1.0",
+  "publisher": {
+    "name": "VANIR GROUP",
+    "url": "https://vanirgroup.com",
+    "description": "Ultra-Luxury Travel Concierge Service, Private Jet Charter, Bespoke Egypt Tours, 5-Star Hotels & Sovereign Journey Planning."
+  },
+  "resources": [
+    {
+      "id": "llms-txt",
+      "type": "documentation",
+      "title": "VANIR GROUP LLM Site Summary",
+      "url": "https://vanirgroup.com/llms.txt",
+      "mediaType": "text/markdown"
+    },
+    {
+      "id": "flights-hotels-search",
+      "type": "service",
+      "title": "Live Flights & Luxury Hotels Search",
+      "url": "https://vanirgroup.com/hotels",
+      "description": "Search live flights, private jet charters, and 5-star luxury hotels worldwide."
+    },
+    {
+      "id": "luxury-packages",
+      "type": "catalog",
+      "title": "Curated Luxury Travel Packages",
+      "url": "https://vanirgroup.com/packages",
+      "description": "Bespoke Egypt tours, Nile Dahabiya cruises, Maldives overwater villas, and European escapes."
+    },
+    {
+      "id": "private-jet",
+      "type": "service",
+      "title": "Private Jet Charter",
+      "url": "https://vanirgroup.com/private-jet",
+      "description": "On-demand ultra-luxury private aviation and VIP airport fast-track."
+    },
+    {
+      "id": "mobile-app",
+      "type": "application",
+      "title": "VANIR Official Mobile App (Android)",
+      "url": "https://vanirgroup.com/app/",
+      "description": "Book 5-star resorts, luxury villas, yacht charters, global flights, private jets, and 24/7 VIP concierge on Google Play (com.vanir.mobile)."
+    }
+  ]
+}
