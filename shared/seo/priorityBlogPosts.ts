@@ -333,7 +333,7 @@ export const PRIORITY_SEO_BLOG_POSTS: PriorityBlogPost[] = [
     title: "What Does a Luxury Travel Concierge Do? (And Why You Need One)",
     excerpt:
       "Discover what a luxury travel concierge does, how luxury travel concierge services work, what is included in UHNW packages, and why global executives and royal families rely on Vanir Group.",
-    metaTitle: "What Does a Luxury Travel Concierge Do? (And Why You Need One) | Vanir Group",
+    metaTitle: "What Does a Luxury Travel Concierge Do? | Vanir Group",
     metaDescription:
       "Discover what a luxury travel concierge does, how luxury travel concierge services work, what is included in UHNW packages, and why executives rely on Vanir Group.",
     metaKeywords:
@@ -405,7 +405,7 @@ Contact Founder & CEO **Ahmed Roshdi** and the **Vanir Group 24/7 Concierge Desk
     title: "Private Jet Charter Guide: How to Book, Costs & What to Expect (Privatjet Mieten)",
     excerpt:
       "The complete 2026 guide to private jet charter (Privatjet mieten & Flugzeug chartern): hourly pricing for light, midsize, and heavy jets, Germany to Egypt routes, and VIP terminal procedures.",
-    metaTitle: "Private Jet Charter Guide: How to Book, Costs & Privatjet Mieten | Vanir Group",
+    metaTitle: "Private Jet Charter Guide & Costs | Vanir Group",
     metaDescription:
       "Complete private jet charter guide (Privatjet mieten & Flugzeug chartern): hourly costs for light, midsize, and heavy jets, Germany to Egypt routes, and booking tips.",
     metaKeywords:
@@ -476,7 +476,7 @@ How much does it cost to charter a private jet (*Was kostet es, einen Privatjet 
     title: "Luxury Travel Agency vs Concierge Service: Key Differences & Global Comparison",
     excerpt:
       "Compare luxury travel concierge services vs traditional travel agencies, plus an objective insider comparison of Vanir Group vs Quintessentially Travel vs Virtuoso.",
-    metaTitle: "Luxury Travel Agency vs Concierge Service (Quintessentially vs Virtuoso) | Vanir Group",
+    metaTitle: "Travel Agency vs Luxury Concierge Guide | Vanir Group",
     metaDescription:
       "Compare luxury travel concierge services vs traditional travel agencies, plus an insider comparison of Vanir Group vs Quintessentially Travel vs Virtuoso.",
     metaKeywords:
@@ -533,7 +533,7 @@ Speak directly with our senior travel architects at [vanirgroup.com/contact](/co
     title: "Egypt Luxury Travel Guide: Private Tours, Nile Cruises & Exclusive Access",
     excerpt:
       "The ultimate 2026–2027 guide to luxury Egypt tours: private after-hours Pyramids of Giza access, Grand Egyptian Museum VIP tours, Sanctuary Nile cruises, and bespoke itineraries.",
-    metaTitle: "Egypt Luxury Travel Guide: Private Tours, Nile Cruises & VIP Access | Vanir Group",
+    metaTitle: "Egypt Luxury Travel & Nile Cruise Guide | Vanir Group",
     metaDescription:
       "The ultimate guide to luxury Egypt tours: private after-hours Giza Pyramids access, Grand Egyptian Museum VIP tours, Sanctuary Nile cruises, and 2026 costs.",
     metaKeywords:
@@ -601,7 +601,7 @@ Explore our dedicated [Luxury Egypt Tours page](/destinations/egypt) or request 
     title: "Best Private Islands & Maldives Retreats for UHNW Travelers",
     excerpt:
       "Explore the world's most exclusive private island buyouts and Maldives overwater retreats for UHNW travelers, billionaires, executives, and royal families.",
-    metaTitle: "Best Private Islands & Maldives Retreats for UHNW Travelers | Vanir Group",
+    metaTitle: "Best Private Islands & Maldives Retreats | Vanir",
     metaDescription:
       "Explore the world's most exclusive private island buyouts and Maldives overwater retreats for UHNW travelers, executives, and royal families.",
     metaKeywords:
@@ -664,7 +664,7 @@ Explore our [Maldives Destination Dossier](/destinations/maldives) or contact ou
     title: "How to Plan a Bespoke European Vacation & Private Safari with a Luxury Concierge",
     excerpt:
       "Learn how to hire a luxury travel concierge for a European vacation (Italy, Switzerland, Greece, France) or book a luxury travel concierge for a private safari in Africa.",
-    metaTitle: "How to Plan a Bespoke European Vacation & Private Safari with a Concierge | Vanir Group",
+    metaTitle: "How to Plan a Bespoke European Vacation | Vanir Group",
     metaDescription:
       "Learn how to hire a luxury travel concierge for a European vacation (Italy, Switzerland, Greece, France) or book a private African safari by bush plane.",
     metaKeywords:

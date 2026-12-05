@@ -99,7 +99,7 @@ const DEFAULT_IMAGES: SEOImage[] = [
 export const vanirSeoMatrix: SEOMatrix = {
   home: {
     route: "/",
-    metaTitle: "Vanir Group | Ultra-Luxury Travel Concierge Service & Private Jet Charter",
+    metaTitle: "Vanir Group | Luxury Travel Concierge & Private Jets",
     metaDescription:
       "World-class luxury travel concierge service, private jet charter (Privatjet mieten), luxury Egypt tours, and bespoke global itineraries curated by Vanir Group.",
     h1: "Vanir Group — Ultra-Luxury Travel Concierge Service & Private Aviation",
@@ -226,7 +226,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   about: {
     route: "/about",
-    metaTitle: "About Vanir Group & Founder Ahmed Roshdi | Luxury Travel Concierge",
+    metaTitle: "About Vanir Group & CEO Ahmed Roshdi | VIP Concierge",
     metaDescription:
       "Meet Founder & CEO Ahmed Roshdi and the leadership team behind Vanir Group, the IATA-accredited ultra-luxury travel concierge and private aviation house.",
     h1: "About Vanir Group — Our Heritage, Founder Ahmed Roshdi & Sovereign Standards",
@@ -289,7 +289,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   hotels: {
     route: "/hotels",
-    metaTitle: "Luxury Hotels & Presidential Suite Concierge Worldwide | Vanir Group",
+    metaTitle: "5★ Luxury Hotels & Presidential Suites | Vanir Group",
     metaDescription:
       "Unlock unlisted presidential suites, five-star palace hotels in Egypt, Maldives overwater villas, and European alpine chalets with Vanir Group privileges.",
     h1: "Ultra-Luxury Hotels, Palaces & Private Villa Collections Worldwide",
@@ -310,7 +310,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "day-trips": {
     route: "/day-trips",
-    metaTitle: "Bespoke Luxury Day Trips & Private Helicopter Escapes | Vanir Group",
+    metaTitle: "Luxury Yacht Charters & Day Trips | Vanir Group",
     metaDescription:
       "Maximize your limited time with exclusive single-day luxury journeys: private helicopter tours to Luxor, Red Sea superyacht charters, and VIP Giza excursions.",
     h1: "Bespoke Luxury Day Trips, Private Yachts & Helicopter Expeditions",
@@ -331,7 +331,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   mice: {
     route: "/mice",
-    metaTitle: "Elite MICE Corporate Events, Board Summits & Retreats | Vanir Group",
+    metaTitle: "MICE Corporate Events & VIP Retreats | Vanir Group",
     metaDescription:
       "Turnkey luxury MICE event management for executive board meetings, diplomatic summits, and corporate incentive retreats across Egypt, Dubai, and Europe.",
     h1: "Elite MICE Corporate Events, Diplomatic Summits & Executive Retreats",
@@ -352,7 +352,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "private-jet": {
     route: "/private-jet",
-    metaTitle: "Private Jet Charter & Privatjet Mieten (Germany & Global) | Vanir Group",
+    metaTitle: "Private Jet Charter & Privatjet Mieten | Vanir Group",
     metaDescription:
       "On-demand private jet charter (Privatjet mieten & Flugzeug chartern). Fly from Germany, Europe, and the Middle East with ARGUS-certified safety and VIP tarmac access.",
     h1: "Private Jet Charter & Luxury Private Aviation (Privatjet Mieten Worldwide)",
@@ -429,7 +429,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "fast-track": {
     route: "/fast-track",
-    metaTitle: "VIP Airport Fast Track & Tarmac Meet-and-Assist | Vanir Group",
+    metaTitle: "VIP Airport Fast Track & Transfers | Vanir Group",
     metaDescription:
       "Bypass airport lines with Vanir Group VIP Fast Track. Plane-side tarmac limousine pick-up, private lounge access, and dedicated passport control in Cairo & globally.",
     h1: "VIP Airport Fast Track, Tarmac Limousine & Private Lounge Concierge",
@@ -471,7 +471,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   esim: {
     route: "/esim",
-    metaTitle: "Encrypted Global Luxury Travel eSIM (190+ Countries) | Vanir Group",
+    metaTitle: "Global Luxury Travel eSIM (190+ Countries) | Vanir",
     metaDescription:
       "Stay connected across Egypt, Europe, Dubai, and 190+ countries with Vanir Group's high-speed 5G enterprise travel eSIM. Instant QR activation.",
     h1: "Global 5G Enterprise Travel eSIM — Seamless Connectivity in 190+ Countries",
@@ -492,7 +492,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "flights-booking": {
     route: "/flights-booking",
-    metaTitle: "First-Class & Business Suite Commercial Flight Desk | Vanir Group",
+    metaTitle: "First-Class & Business Flight Concierge | Vanir Group",
     metaDescription:
       "Book First-Class suites and Business Class cabins on Emirates, Lufthansa, Qatar Airways, and SWISS through Vanir Group's IATA-accredited flight concierge.",
     h1: "First-Class & Business Suite Commercial Flight Concierge",
@@ -513,7 +513,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "hotels-booking": {
     route: "/hotels-booking",
-    metaTitle: "Direct Luxury Hotel & Presidential Suite Booking | Vanir Group",
+    metaTitle: "Direct 5★ Luxury Hotel Reservations | Vanir Group",
     metaDescription:
       "Reserve five-star hotels, Nile-view palaces, and private pool villas through Vanir Group with complimentary upgrades, breakfast, and $100+ resort credits.",
     h1: "Direct Luxury Hotel & Suite Reservation Portal",
@@ -534,7 +534,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   tours: {
     route: "/tours",
-    metaTitle: "Luxury Egypt Tours & Private Archaeological Expeditions | Vanir Group",
+    metaTitle: "Luxury Egypt Tours & Private Guides | Vanir Group",
     metaDescription:
       "Discover bespoke luxury Egypt tours led by Ph.D. Egyptologists. Private after-hours Pyramids of Giza access, royal Nile cruises, and custom cultural journeys.",
     h1: "Curated Luxury Egypt Tours & Private Heritage Expeditions",
@@ -555,7 +555,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   insurance: {
     route: "/insurance",
-    metaTitle: "UHNW Luxury Travel Insurance & Private Jet Medevac | Vanir Group",
+    metaTitle: "Luxury Travel Insurance & Jet Medevac | Vanir Group",
     metaDescription:
       "Comprehensive luxury travel insurance, cancel-for-any-reason protection, and private jet medical evacuation shields for high-net-worth travelers.",
     h1: "Elite Travel Insurance Shields, Asset Protection & Private Medevac",
@@ -576,7 +576,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   groups: {
     route: "/groups",
-    metaTitle: "Multi-Generational Family Retreats & Private Island Buyouts | Vanir Group",
+    metaTitle: "VIP Family Retreats & Group Travel | Vanir Group",
     metaDescription:
       "Masterfully synchronized group travel logistics for multi-generational family vacations, milestone celebrations, and private hotel or yacht buyouts.",
     h1: "Private Multi-Generational Family Retreats, Milestone Celebrations & Estate Buyouts",
@@ -597,7 +597,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   news: {
     route: "/news",
-    metaTitle: "The Vanir Chronicle | Global Luxury Travel News & Press Releases",
+    metaTitle: "The Vanir Chronicle | Luxury Travel News & Insights",
     metaDescription:
       "Read official press releases, Grand Egyptian Museum updates, private aviation trends, and luxury hospitality insights from The Vanir Chronicle.",
     h1: "The Vanir Chronicle — Luxury Travel News, Press & Market Intelligence",
@@ -618,7 +618,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   affiliated: {
     route: "/affiliated",
-    metaTitle: "Strategic B2B Luxury Partnerships & Family Office Network | Vanir Group",
+    metaTitle: "B2B Luxury Travel & Family Office Desk | Vanir Group",
     metaDescription:
       "Partner with Vanir Group. Direct DMC representation in Egypt and global aviation brokerage for family offices, private banks, Virtuoso advisors, and concierge firms.",
     h1: "Strategic Partnerships for Family Offices, Private Banks & Luxury Travel Advisors",
@@ -639,7 +639,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   packages: {
     route: "/packages",
-    metaTitle: "Curated Luxury Egypt Tour Packages & Private Jet Journeys | Vanir Group",
+    metaTitle: "Luxury Egypt Packages & Jet Journeys | Vanir Group",
     metaDescription:
       "Explore all-inclusive luxury travel packages combining private aviation, five-star Nile cruises, after-hours Pyramids access, and Red Sea villa retreats.",
     h1: "Signature Ultra-Luxury Travel Packages & All-Inclusive Private Odysseys",
@@ -776,7 +776,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "destination-dubai": {
     route: "/destinations/dubai",
-    metaTitle: "Luxury Dubai Concierge, Royal Penthouses & Superyachts | Vanir Group",
+    metaTitle: "Luxury Dubai Concierge, Villas & Yachts | Vanir Group",
     metaDescription:
       "Experience ultra-luxury Dubai with Vanir Group. Atlantis The Royal penthouses, Burj Al Arab suites, private desert conservation safaris, and Marina superyachts.",
     h1: "Elite Dubai Ultra-Luxury Concierge, Penthouses & Superyacht Charters",
@@ -804,7 +804,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "destination-maldives": {
     route: "/destinations/maldives",
-    metaTitle: "Luxury Maldives Overwater Villas & Private Island Buyouts | Vanir Group",
+    metaTitle: "Maldives Overwater Villas & Private Islands | Vanir",
     metaDescription:
       "Escape to absolute privacy in the Maldives. Vanir Group curates Cheval Blanc Randheli, Soneva Jani, Four Seasons Private Island buyouts, and VIP seaplane charters.",
     h1: "Luxury Maldives Retreats — Private Island Buyouts, Overwater Villas & Superyachts",
@@ -837,7 +837,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "destination-switzerland": {
     route: "/destinations/switzerland",
-    metaTitle: "Luxury Switzerland Alpine Chalets, Zermatt & St. Moritz | Vanir Group",
+    metaTitle: "Switzerland Luxury Chalets & Alps | Vanir Group",
     metaDescription:
       "Experience the pinnacle of Swiss alpine luxury. Private ski-in/ski-out chalets in Zermatt & St. Moritz, helicopter glacier transfers, and longevity clinics.",
     h1: "Luxury Switzerland Escapes — Private Alpine Chalets, Helicopter Skiing & Longevity Retreats",
@@ -858,7 +858,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "destination-greece": {
     route: "/destinations/greece",
-    metaTitle: "Luxury Greece Villas, Santorini Suites & Aegean Yacht Charters | Vanir Group",
+    metaTitle: "Greece Villas, Santorini & Yachts | Vanir Group",
     metaDescription:
       "Sail the Greek islands in absolute elegance. Private caldera infinity suites in Santorini, VIP Mykonos villas, and crewed Aegean superyacht charters.",
     h1: "Luxury Greece Journeys — Aegean Superyacht Charters, Santorini Suites & Mykonos Villas",
@@ -886,7 +886,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "destination-italy": {
     route: "/destinations/italy",
-    metaTitle: "Luxury Italy Concierge: Lake Como Villas, Amalfi & Private Vatican | Vanir Group",
+    metaTitle: "Italy Concierge: Lake Como & Amalfi | Vanir Group",
     metaDescription:
       "Hire a luxury travel concierge for an Italian vacation: private Sistine Chapel access in Rome, Lake Como historic palazzos, and Amalfi Coast yacht charters.",
     h1: "Luxury Italy Journeys — Private Vatican Access, Lake Como Palazzos & Amalfi Yachts",
@@ -907,7 +907,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   destinations: {
     route: "/destinations",
-    metaTitle: "World-Class Luxury Travel Destinations: Egypt, Europe, Dubai & Africa | Vanir Group",
+    metaTitle: "Luxury Travel Destinations Worldwide | Vanir Group",
     metaDescription:
       "Explore premier global luxury destinations curated by Vanir Group: Luxury Egypt Tours, Dubai, Maldives, Switzerland, Greece, Italy, and African Private Safaris.",
     h1: "Global Luxury Travel Destinations — Egypt, Europe, Middle East, Maldives & Africa",
@@ -928,7 +928,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   contact: {
     route: "/contact",
-    metaTitle: "Contact 24/7 Luxury Travel Concierge & Private Jet Desk | Vanir Group",
+    metaTitle: "Contact 24/7 Luxury Travel Concierge | Vanir Group",
     metaDescription:
       "Contact Vanir Group's 24/7 private concierge and aviation desk (+20 112 398 8882 / info@vanirgroup.com) for bespoke luxury Egypt tours and private jet charters.",
     h1: "Contact Vanir Group — 24/7 Private Travel Concierge & Aviation Desk",
@@ -949,7 +949,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   booking: {
     route: "/booking",
-    metaTitle: "Book Bespoke Luxury Egypt Tours, Suites & Private Jets | Vanir Group",
+    metaTitle: "Book Luxury Egypt Tours, Hotels & Jets | Vanir Group",
     metaDescription:
       "Initiate your custom luxury travel reservation with Vanir Group. Book private Egypt tours, five-star Nile cruises, VIP airport fast track, and private jets.",
     h1: "Reserve Your Bespoke Luxury Journey, Private Tour or Aviation Charter",
@@ -970,7 +970,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   reviews: {
     route: "/reviews",
-    metaTitle: "Verified Client Reviews & Luxury Travel Testimonials (4.9/5) | Vanir Group",
+    metaTitle: "Verified Client Reviews & Testimonials | Vanir Group",
     metaDescription:
       "Read verified 5-star client reviews and testimonials from German, European, and global travelers who booked luxury Egypt tours and private jets with Vanir Group.",
     h1: "Verified Client Reviews, Photographs & Luxury Travel Testimonials",
@@ -1026,7 +1026,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   offers: {
     route: "/offers",
-    metaTitle: "Exclusive Luxury Travel Offers, Suite Upgrades & Jet Privileges | Vanir Group",
+    metaTitle: "Exclusive Luxury Travel Offers & Perks | Vanir Group",
     metaDescription:
       "Explore seasonal luxury travel privileges from Vanir Group: complimentary helicopter transfers on private jet charters, 20% off royal Nile suites, and villa perks.",
     h1: "Exclusive Seasonal Luxury Offers, Private Jet Privileges & Suite Upgrades",
@@ -1047,7 +1047,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "case-studies": {
     route: "/case-studies",
-    metaTitle: "UHNW Travel Case Studies: Royal Summits & Private Jet Expeditions | Vanir Group",
+    metaTitle: "Luxury Travel Case Studies & Missions | Vanir Group",
     metaDescription:
       "Examine real-world case studies detailing how Vanir Group executed private after-hours Giza galas, multi-aircraft executive summits, and island buyouts.",
     h1: "Bespoke Execution Case Studies — Sovereign Logistics & Private Expeditions",
@@ -1068,7 +1068,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   blog: {
     route: "/blog",
-    metaTitle: "Luxury Travel Concierge & Private Aviation Blog | Vanir Group",
+    metaTitle: "Luxury Travel & Private Aviation Blog | Vanir Group",
     metaDescription:
       "Expert guides on luxury travel concierge services, private jet charter costs (Privatjet mieten), luxury Egypt tours, Maldives private islands, and African safaris.",
     h1: "The Vanir Journal — Definitive Guides to Luxury Travel Concierge, Private Jets & Egypt",
@@ -1092,7 +1092,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "privacy-policy": {
     route: "/privacy-policy",
-    metaTitle: "Privacy Policy, GDPR Compliance & Client Confidentiality | Vanir Group",
+    metaTitle: "Privacy Policy & Client Confidentiality | Vanir Group",
     metaDescription:
       "Read Vanir Group's strict GDPR-compliant privacy policy, NDA passenger manifest confidentiality protocols, and data security standards.",
     h1: "Privacy Policy, GDPR Data Protection & Client Confidentiality Charter",
@@ -1113,7 +1113,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "terms-of-service": {
     route: "/terms-of-service",
-    metaTitle: "Terms of Service, Charter Conditions & Booking Policies | Vanir Group",
+    metaTitle: "Terms of Service & Charter Policies | Vanir Group",
     metaDescription:
       "Review the formal terms of service, IATA booking conditions, private jet charter agreements, and cancellation policies of Vanir Group.",
     h1: "Terms of Service, Private Charter Conditions & Booking Governance",
@@ -1135,7 +1135,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   // ─── Priority Blog Articles (6 AI Fan-Out & High-Intent Keyword Guides) ───
   "blog-what-does-a-luxury-travel-concierge-do": {
     route: "/blog/what-does-a-luxury-travel-concierge-do",
-    metaTitle: "What Does a Luxury Travel Concierge Do? (And Why You Need One) | Vanir Group",
+    metaTitle: "What Does a Luxury Travel Concierge Do? | Vanir Group",
     metaDescription:
       "Discover what a luxury travel concierge does, how luxury travel concierge services work, what is included in UHNW packages, and why executives rely on Vanir Group.",
     h1: "What Does a Luxury Travel Concierge Do? (And Why You Need One in 2026)",
@@ -1156,7 +1156,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "blog-private-jet-charter-guide": {
     route: "/blog/private-jet-charter-guide-how-to-book-costs",
-    metaTitle: "Private Jet Charter Guide: How to Book, Costs & Privatjet Mieten | Vanir Group",
+    metaTitle: "Private Jet Charter Guide & Costs | Vanir Group",
     metaDescription:
       "Complete private jet charter guide (Privatjet mieten & Flugzeug chartern): hourly costs for light, midsize, and heavy jets, Germany to Egypt routes, and booking tips.",
     h1: "Private Jet Charter Guide: How to Book, Transparent Costs & What to Expect (Privatjet Mieten)",
@@ -1177,7 +1177,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "blog-luxury-travel-agency-vs-concierge-service": {
     route: "/blog/luxury-travel-agency-vs-concierge-service",
-    metaTitle: "Luxury Travel Agency vs Concierge Service (Quintessentially vs Virtuoso) | Vanir Group",
+    metaTitle: "Travel Agency vs Luxury Concierge Guide | Vanir Group",
     metaDescription:
       "Compare luxury travel concierge services vs traditional travel agencies, plus an insider comparison of Vanir Group vs Quintessentially Travel vs Virtuoso.",
     h1: "Luxury Travel Agency vs Concierge Service: Key Differences & Global Comparison",
@@ -1198,7 +1198,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "blog-egypt-luxury-travel-guide": {
     route: "/blog/egypt-luxury-travel-guide-private-tours-nile-cruises",
-    metaTitle: "Egypt Luxury Travel Guide: Private Tours, Nile Cruises & VIP Access | Vanir Group",
+    metaTitle: "Egypt Luxury Travel & Nile Cruise Guide | Vanir Group",
     metaDescription:
       "The ultimate guide to luxury Egypt tours: private after-hours Giza Pyramids access, Grand Egyptian Museum VIP tours, Sanctuary Nile cruises, and 2026 costs.",
     h1: "Egypt Luxury Travel Guide: Private Tours, Five-Star Nile Cruises & Exclusive Access",
@@ -1219,7 +1219,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "blog-best-private-islands-maldives-retreats": {
     route: "/blog/best-private-islands-maldives-retreats-uhnw",
-    metaTitle: "Best Private Islands & Maldives Retreats for UHNW Travelers | Vanir Group",
+    metaTitle: "Best Private Islands & Maldives Retreats | Vanir",
     metaDescription:
       "Explore the world's most exclusive private island buyouts and Maldives overwater retreats for UHNW travelers, executives, and royal families.",
     h1: "Best Private Islands & Maldives Retreats for Ultra-High-Net-Worth Travelers",
@@ -1240,7 +1240,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "blog-bespoke-european-vacation-and-safari-concierge": {
     route: "/blog/how-to-plan-bespoke-european-vacation-luxury-concierge",
-    metaTitle: "How to Plan a Bespoke European Vacation & Private Safari with a Concierge | Vanir Group",
+    metaTitle: "How to Plan a Bespoke European Vacation | Vanir Group",
     metaDescription:
       "Learn how to hire a luxury travel concierge for a European vacation (Italy, Switzerland, Greece, France) or book a private African safari by bush plane.",
     h1: "How to Plan a Bespoke European Vacation & Private Safari with a Luxury Concierge",
@@ -1261,7 +1261,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "author-ahmed-roshdi": {
     route: "/author/ahmed-roshdi",
-    metaTitle: "Ahmed Roshdi — Founder & CEO | Luxury Travel & Private Aviation Expert | Vanir Group",
+    metaTitle: "Ahmed Roshdi — Founder & CEO | Vanir Group",
     metaDescription:
       "Official executive dossier and verified E-E-A-T credentials of Ahmed Roshdi, Founder & CEO of Vanir Group (18+ years in luxury travel concierge & private aviation).",
     h1: "Ahmed Roshdi — Founder & Chief Executive Officer of Vanir Group",
@@ -1282,7 +1282,7 @@ export const vanirSeoMatrix: SEOMatrix = {
   },
   "executive-team": {
     route: "/team",
-    metaTitle: "Executive Leadership & Sovereign Advisory Board | Vanir Group",
+    metaTitle: "Executive Leadership & Advisory Board | Vanir Group",
     metaDescription:
       "Meet Vanir Group's Executive Leadership & Sovereign Advisory Board: Founder & CEO Ahmed Roshdi, Chief Egyptologist Dr. Tariq El-Allam, and DACH Aviation Director Capt. Lukas Weber.",
     h1: "Vanir Group Executive Leadership & Sovereign Advisory Board",
